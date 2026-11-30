@@ -1,0 +1,18 @@
+# Secretos y credenciales externas (PROHIBIDO subir al repositorio - Seccion 3 y 9.5)
+.env
+.env.*
+!.env.example
+motor_cpp_opengl/.env
+motor_cpp_opengl/.env.*
+!motor_cpp_opengl/.env.example
+
+# Binarios de compilacion y pesos neuronales pesados locales
+motor_cpp_opengl/build/
+motor_cpp_opengl/build_*/
+motor_cpp_opengl/models/*.bin
+*.o
+*.obj.tmp
+*.blend1
+
+# Grabaciones temporales de voz (privacidad Seccion 9.5)
+motor_cpp_opengl/logs/tmp_*.wav

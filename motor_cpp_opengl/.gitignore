@@ -1,0 +1,18 @@
+# Environment secrets and local overrides (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+
+# Build artifacts & large local GGML weights
+build/
+build_*/
+models/*.bin
+*.exe
+*.o
+*.a
+
+# Temporary runtime voice recordings & test artifacts
+logs/tmp_*.wav
+logs/voces_capturadas/*.wav
+logs/test_*.csv
+logs/test_*.json

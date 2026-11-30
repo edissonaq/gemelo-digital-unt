@@ -1,0 +1,74 @@
+; FBX 7.3.0 project file
+; Trípode / Baliza de Alerta de Emergencia UNT (2 sub-mallas jerárquicas en centímetros para prueba Assimp .FBX)
+FBXHeaderExtension:  {
+	FBXHeaderVersion: 1003
+	FBXVersion: 7300
+}
+GlobalSettings:  {
+	Version: 1000
+	Properties70:  {
+		P: "UpAxis", "int", "Integer", "",1
+		P: "UpAxisSign", "int", "Integer", "",1
+		P: "FrontAxis", "int", "Integer", "",2
+		P: "FrontAxisSign", "int", "Integer", "",1
+		P: "CoordAxis", "int", "Integer", "",0
+		P: "CoordAxisSign", "int", "Integer", "",1
+		P: "UnitScaleFactor", "double", "Number", "",1
+	}
+}
+Definitions:  {
+	Version: 100
+	Count: 4
+	ObjectType: "Geometry" {
+		Count: 2
+	}
+	ObjectType: "Model" {
+		Count: 2
+	}
+}
+Objects:  {
+	Geometry: 1001, "Geometry::BaseTripode", "Mesh" {
+		Vertices: *24 {
+			a: -60,0,-60, 60,0,-60, 60,0,60, -60,0,60, -35,90,-35, 35,90,-35, 35,90,35, -35,90,35
+		}
+		PolygonVertexIndex: *36 {
+			a: 0,1,-3, 0,2,-4, 4,7,-7, 4,6,-6, 0,4,-6, 0,5,-2, 1,5,-7, 1,6,-3, 2,6,-8, 2,7,-4, 3,7,-5, 3,4,-1
+		}
+		GeometryVersion: 124
+	}
+	Geometry: 1002, "Geometry::CabezalLuminoso", "Mesh" {
+		Vertices: *15 {
+			a: -28,0,-28, 28,0,-28, 28,0,28, -28,0,28, 0,65,0
+		}
+		PolygonVertexIndex: *18 {
+			a: 0,1,-5, 1,2,-5, 2,3,-5, 3,0,-5, 0,3,-3, 0,2,-2
+		}
+		GeometryVersion: 124
+	}
+	Model: 2001, "Model::NodoBaseTripode", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "Lcl Translation", "Lcl Translation", "", "A",500,-120,300
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: T
+		Culling: "CullingOff"
+	}
+	Model: 2002, "Model::NodoCabezalSuperior", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,90,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,45,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: T
+		Culling: "CullingOff"
+	}
+}
+Connections:  {
+	C: "OO",2001,0
+	C: "OO",2002,2001
+	C: "OO",1001,2001
+	C: "OO",1002,2002
+}

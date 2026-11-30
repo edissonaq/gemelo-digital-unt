@@ -1,0 +1,25 @@
+{
+  "samples": [
+    {
+      "file": "hablante1_limpio_evacuar.wav",
+      "speaker_id": "Hablante_1_Voluntario",
+      "noise_condition": "Limpio_SNR35dB",
+      "expected_intent": "evacuar",
+      "reference_text": "Evacuar el edificio ahora mismo"
+    },
+    {
+      "file": "hablante2_pasillo_luces.wav",
+      "speaker_id": "Hablante_2_Voluntario",
+      "noise_condition": "Pasillo_SNR15dB",
+      "expected_intent": "activar_luces",
+      "reference_text": "Activa las luces de emergencia"
+    },
+    {
+      "file": "hablante3_alarma_estado.wav",
+      "speaker_id": "Hablante_3_Voluntario",
+      "noise_condition": "Alarma_SNR5dB",
+      "expected_intent": "consultar_estado",
+      "reference_text": "Dime tu posicion actual"
+    }
+  ]
+}
