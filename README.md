@@ -57,11 +57,19 @@ cmake --build build -j
 ```
 El objetivo `deploy_standalone_runtime` empaqueta automáticamente todas las `.dll` y `espeak-ng-data` junto a `build/gemelo_unt.exe`.
 
+### Modelo de voz y activos 3D (no se versionan en Git por su tamaño)
+```powershell
+# Modelo local de Whisper (148 MB) en motor_cpp_opengl/models/
+New-Item -ItemType Directory -Force models | Out-Null
+curl.exe -L -o models/ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
+```
+Luego descarga `Activos_3D_Gemelo_Digital_UNT.zip` del [release v1.0.0](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0) y descomprímelo en la raíz del repositorio (junto a `motor_cpp_opengl/`), para que queden `escenarios_finales/`, `avatares_finales/` y `props_finales/`. Sin el modelo de Whisper falla el caso 8 de las pruebas (STT acústico). El ejecutable portable del release ya trae el modelo y los activos.
+
 ---
 
 ## Verificación Automatizada y Experimentos Reproducibles
 ```powershell
-# 1. Suite de pruebas unitarias e integrales: 13/13 suites y 665/665 aserciones (0 fallos)
+# 1. Suite de pruebas unitarias e integrales: 13/13 suites y 641/641 aserciones (0 fallos, con el modelo y los activos del release)
 .\build\gemelo_unt_tests.exe
 
 # 2. Batería experimental completa de los 5 escenarios (Normal, Incendio P1, Sismo, Masiva 20/30 y Escalera P3 bloqueada)
