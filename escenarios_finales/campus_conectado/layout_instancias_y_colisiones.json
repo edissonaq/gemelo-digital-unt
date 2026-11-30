@@ -1,0 +1,7502 @@
+{
+  "project": "Gemelo Digital Completo UNT \u2014 Facultad de Ciencias Economicas I (89.5m: Ala Oeste 9 Aulas + 2 Escaleras + Ala Este 8 Aulas + 3 Oficinas Acreditacion + Oficina Cerrada + Escalera Lado B + Banos)",
+  "footprint_ladoA_to_ladoB_m": [
+    -65.3,
+    24.2
+  ],
+  "corridor_width_m": 4.2,
+  "floors_count": 3,
+  "floor_elevations_gltf_y_m": {
+    "piso_1": 0.0,
+    "piso_2": 3.5,
+    "piso_3": 6.85
+  },
+  "closed_obstacles_no_entry": [
+    {
+      "name": "P2_Oficina_Administrativa_Cerrada",
+      "floor": 2,
+      "enterable": false,
+      "gltf_yup_aabb_min": [
+        2.74,
+        3.64,
+        -10.85
+      ],
+      "gltf_yup_aabb_max": [
+        11.42,
+        7.0,
+        -3.96
+      ]
+    },
+    {
+      "name": "P2_Roperos_Metalicos",
+      "floor": 2,
+      "enterable": false,
+      "gltf_yup_aabb_min": [
+        9.65,
+        3.64,
+        -3.98
+      ],
+      "gltf_yup_aabb_max": [
+        13.71,
+        5.58,
+        -3.42
+      ]
+    }
+  ],
+  "connected_campus_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+  "unique_buffer_triangles": 51134,
+  "total_instanced_scene_triangles": 71084,
+  "total_size_mb": 40.64,
+  "nodes": [
+    {
+      "node_name": "UNT_Corredores_Terraza_y_Escaleras_LadoB",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 38672,
+      "gltf_yup_translation_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -75.8,
+        -0.2,
+        -18.4
+      ],
+      "gltf_yup_aabb_max": [
+        27.7,
+        16.1195,
+        14.2
+      ]
+    },
+    {
+      "node_name": "P2_Roperos_Metalicos",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 960,
+      "gltf_yup_translation_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        9.65,
+        3.64,
+        -3.98
+      ],
+      "gltf_yup_aabb_max": [
+        13.69,
+        5.58,
+        -3.42
+      ]
+    },
+    {
+      "node_name": "P1_Salon_103_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -21.625,
+        0.0,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -27.9,
+        0.0,
+        -0.06
+      ],
+      "gltf_yup_aabb_max": [
+        -15.35,
+        3.5,
+        9.04
+      ]
+    },
+    {
+      "node_name": "P2_Salon_203_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -21.625,
+        3.5,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -27.9,
+        3.5,
+        -0.06
+      ],
+      "gltf_yup_aabb_max": [
+        -15.35,
+        6.81,
+        9.04
+      ]
+    },
+    {
+      "node_name": "P3_Oficinas_Acreditacion_3_Ambientes_UNT",
+      "floor": 3,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 1224,
+      "gltf_yup_translation_xyz": [
+        -21.625,
+        6.85,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -27.9,
+        6.85,
+        -0.1
+      ],
+      "gltf_yup_aabb_max": [
+        -15.35,
+        10.08,
+        9.18
+      ]
+    },
+    {
+      "node_name": "P1_Salon_102_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -9.375,
+        0.0,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -15.65,
+        0.0,
+        -0.06
+      ],
+      "gltf_yup_aabb_max": [
+        -3.1,
+        3.5,
+        9.04
+      ]
+    },
+    {
+      "node_name": "P2_Salon_202_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -9.375,
+        3.5,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -15.65,
+        3.5,
+        -0.06
+      ],
+      "gltf_yup_aabb_max": [
+        -3.1,
+        6.81,
+        9.04
+      ]
+    },
+    {
+      "node_name": "P3_Salon_302_UNT",
+      "floor": 3,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 888,
+      "gltf_yup_translation_xyz": [
+        -9.375,
+        6.85,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -15.65,
+        6.85,
+        -0.1
+      ],
+      "gltf_yup_aabb_max": [
+        -3.1,
+        10.08,
+        9.18
+      ]
+    },
+    {
+      "node_name": "P1_Salon_101_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        2.875,
+        0.0,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -3.4,
+        0.0,
+        -0.06
+      ],
+      "gltf_yup_aabb_max": [
+        9.15,
+        3.5,
+        9.04
+      ]
+    },
+    {
+      "node_name": "P2_Salon_201_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        2.875,
+        3.5,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -3.4,
+        3.5,
+        -0.06
+      ],
+      "gltf_yup_aabb_max": [
+        9.15,
+        6.81,
+        9.04
+      ]
+    },
+    {
+      "node_name": "P3_Salon_301_POOL17_UNT",
+      "floor": 3,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 888,
+      "gltf_yup_translation_xyz": [
+        2.875,
+        6.85,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        -3.4,
+        6.85,
+        -0.1
+      ],
+      "gltf_yup_aabb_max": [
+        9.15,
+        10.08,
+        9.18
+      ]
+    },
+    {
+      "node_name": "P1_Salon_104_LadoA_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -29.7917,
+        0.0,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -36.0667,
+        0.0,
+        -13.24
+      ],
+      "gltf_yup_aabb_max": [
+        -23.5167,
+        3.5,
+        -4.14
+      ]
+    },
+    {
+      "node_name": "P2_Salon_204_LadoA_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -29.7917,
+        3.5,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -36.0667,
+        3.5,
+        -13.24
+      ],
+      "gltf_yup_aabb_max": [
+        -23.5167,
+        6.81,
+        -4.14
+      ]
+    },
+    {
+      "node_name": "P3_Salon_304_LadoA_UNT",
+      "floor": 3,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 888,
+      "gltf_yup_translation_xyz": [
+        -29.7917,
+        6.85,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -36.0667,
+        6.85,
+        -13.38
+      ],
+      "gltf_yup_aabb_max": [
+        -23.5167,
+        10.08,
+        -4.1
+      ]
+    },
+    {
+      "node_name": "P1_Salon_105_LadoA_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -42.0417,
+        0.0,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -48.3167,
+        0.0,
+        -13.24
+      ],
+      "gltf_yup_aabb_max": [
+        -35.7667,
+        3.5,
+        -4.14
+      ]
+    },
+    {
+      "node_name": "P2_Salon_205_LadoA_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -42.0417,
+        3.5,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -48.3167,
+        3.5,
+        -13.24
+      ],
+      "gltf_yup_aabb_max": [
+        -35.7667,
+        6.81,
+        -4.14
+      ]
+    },
+    {
+      "node_name": "P3_Salon_305_LadoA_UNT",
+      "floor": 3,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 888,
+      "gltf_yup_translation_xyz": [
+        -42.0417,
+        6.85,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -48.3167,
+        6.85,
+        -13.38
+      ],
+      "gltf_yup_aabb_max": [
+        -35.7667,
+        10.08,
+        -4.1
+      ]
+    },
+    {
+      "node_name": "P1_Salon_106_LadoA_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -54.2917,
+        0.0,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -60.5667,
+        0.0,
+        -13.24
+      ],
+      "gltf_yup_aabb_max": [
+        -48.0167,
+        3.5,
+        -4.14
+      ]
+    },
+    {
+      "node_name": "P2_Salon_206_LadoA_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 876,
+      "gltf_yup_translation_xyz": [
+        -54.2917,
+        3.5,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -60.5667,
+        3.5,
+        -13.24
+      ],
+      "gltf_yup_aabb_max": [
+        -48.0167,
+        6.81,
+        -4.14
+      ]
+    },
+    {
+      "node_name": "P3_Salon_306_LadoA_UNT",
+      "floor": 3,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 888,
+      "gltf_yup_translation_xyz": [
+        -54.2917,
+        6.85,
+        -4.2
+      ],
+      "yaw_deg_gltf": 180.0,
+      "gltf_yup_aabb_min": [
+        -60.5667,
+        6.85,
+        -13.38
+      ],
+      "gltf_yup_aabb_max": [
+        -48.0167,
+        10.08,
+        -4.1
+      ]
+    },
+    {
+      "node_name": "P1_Banos_LadoB_UNT",
+      "floor": 1,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 7638,
+      "gltf_yup_translation_xyz": [
+        19.0,
+        0.0,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        18.88,
+        0.0,
+        -0.535
+      ],
+      "gltf_yup_aabb_max": [
+        24.32,
+        3.5,
+        9.06
+      ]
+    },
+    {
+      "node_name": "P2_Banos_LadoB_UNT",
+      "floor": 2,
+      "module_glb": "escenarios_finales/campus_conectado/campus_3_pisos.glb",
+      "triangles": 7638,
+      "gltf_yup_translation_xyz": [
+        19.0,
+        3.5,
+        -0.0
+      ],
+      "yaw_deg_gltf": 0.0,
+      "gltf_yup_aabb_min": [
+        18.88,
+        3.5,
+        -0.535
+      ],
+      "gltf_yup_aabb_max": [
+        24.32,
+        7.0,
+        9.06
+      ]
+    }
+  ],
+  "evacuation_route_3_to_1_lado_b_gltf_yup": [
+    [
+      4.2,
+      6.99,
+      -2.1
+    ],
+    [
+      12.75,
+      6.99,
+      -0.5
+    ],
+    [
+      12.75,
+      5.39,
+      4.1
+    ],
+    [
+      10.35,
+      5.39,
+      4.1
+    ],
+    [
+      10.35,
+      3.64,
+      -1.8
+    ],
+    [
+      12.75,
+      3.64,
+      -0.5
+    ],
+    [
+      12.75,
+      1.89,
+      4.1
+    ],
+    [
+      10.35,
+      1.89,
+      4.1
+    ],
+    [
+      10.35,
+      0.14,
+      -2.2
+    ]
+  ],
+  "evacuation_route_central_stair_gltf_yup": [
+    [
+      -25.5,
+      6.99,
+      -2.1
+    ],
+    [
+      -31.9,
+      6.99,
+      -0.5
+    ],
+    [
+      -31.9,
+      5.39,
+      4.1
+    ],
+    [
+      -34.3,
+      5.39,
+      4.1
+    ],
+    [
+      -34.3,
+      3.64,
+      -1.8
+    ],
+    [
+      -31.9,
+      3.64,
+      -0.5
+    ],
+    [
+      -31.9,
+      1.89,
+      4.1
+    ],
+    [
+      -34.3,
+      1.89,
+      4.1
+    ],
+    [
+      -34.3,
+      0.14,
+      -2.2
+    ]
+  ],
+  "evacuation_route_lado_a_west_stair_gltf_yup": [
+    [
+      -55.0,
+      6.99,
+      -2.1
+    ],
+    [
+      -64.0,
+      6.99,
+      -3.7
+    ],
+    [
+      -64.0,
+      5.39,
+      -8.3
+    ],
+    [
+      -61.6,
+      5.39,
+      -8.3
+    ],
+    [
+      -61.6,
+      3.64,
+      -2.4
+    ],
+    [
+      -64.0,
+      3.64,
+      -3.7
+    ],
+    [
+      -64.0,
+      1.89,
+      -8.3
+    ],
+    [
+      -61.6,
+      1.89,
+      -8.3
+    ],
+    [
+      -61.6,
+      0.14,
+      -2.1
+    ]
+  ],
+  "instanced_prop": {
+    "prop_glb": "props_finales/pupitre_universitario/pupitre_universitario.glb",
+    "instances_count": 204,
+    "instances": [
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -25.225,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -25.225,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -25.225,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -25.225,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -25.225,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -25.225,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -25.225,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -25.225,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -25.225,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -23.525,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -23.525,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -23.525,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -23.525,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -23.525,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -23.525,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -23.525,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -23.525,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -23.525,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -21.825,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -21.825,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -21.825,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -21.825,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -21.825,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -21.825,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -21.825,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -21.825,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -21.825,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -20.125,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -20.125,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -20.125,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -20.125,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -20.125,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -20.125,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -20.125,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -20.125,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -20.125,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -2.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          0.14,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          0.14,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -4.3,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          0.14,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          0.14,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -6.2,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          0.14,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          0.14,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          6.6,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          0.14,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          0.14,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          8.5,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          0.14,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          0.14,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 1,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          10.4,
+          0.14
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          0.14,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          0.14,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -25.225,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -25.225,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -25.225,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -25.225,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -25.225,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -25.225,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -25.225,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -25.225,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -25.225,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -23.525,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -23.525,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -23.525,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -23.525,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -23.525,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -23.525,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -23.525,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -23.525,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -23.525,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -21.825,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -21.825,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -21.825,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -21.825,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -21.825,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -21.825,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -21.825,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -21.825,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -21.825,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -20.125,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -20.125,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -20.125,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -20.125,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -20.125,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -20.125,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 1,
+        "blender_xyz": [
+          -20.125,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -20.125,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -20.125,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -2.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          3.64,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          3.64,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -4.3,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          3.64,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          3.64,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -6.2,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          3.64,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          3.64,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          6.6,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          3.64,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          3.64,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          8.5,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          3.64,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          3.64,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 2,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          10.4,
+          3.64
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          3.64,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          3.64,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -12.975,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -12.975,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -12.975,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -11.275,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -11.275,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -11.275,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -9.575,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -9.575,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -9.575,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 2,
+        "blender_xyz": [
+          -7.875,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -7.875,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -7.875,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          -0.725,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -0.725,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.725,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          0.975,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          0.975,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.975,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          2.675,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          2.675,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.675,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -2.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          6.99,
+          2.4
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          6.99,
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -4.3,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          6.99,
+          4.3
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          6.99,
+          4.3,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 3,
+        "blender_xyz": [
+          4.375,
+          -6.2,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          4.375,
+          6.99,
+          6.2
+        ],
+        "yaw_deg_gltf": -90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          4.375,
+          6.99,
+          6.2,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -26.192,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -26.1917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -26.1917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -27.892,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -27.8917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -27.8917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -29.592,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -29.5917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -29.5917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 4,
+        "blender_xyz": [
+          -31.292,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -31.2917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -31.2917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -38.442,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -38.4417,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -38.4417,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -40.142,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -40.1417,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -40.1417,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -41.842,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -41.8417,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -41.8417,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 5,
+        "blender_xyz": [
+          -43.542,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -43.5417,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -43.5417,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -50.692,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -50.6917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -50.6917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -52.392,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -52.3917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -52.3917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -54.092,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -54.0917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -54.0917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          6.6,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          6.99,
+          -6.6
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          6.99,
+          -6.6,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          8.5,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          6.99,
+          -8.5
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          6.99,
+          -8.5,
+          1.0
+        ]
+      },
+      {
+        "floor": 3,
+        "classroom_index": 6,
+        "blender_xyz": [
+          -55.792,
+          10.4,
+          6.99
+        ],
+        "gltf_yup_xyz": [
+          -55.7917,
+          6.99,
+          -10.4
+        ],
+        "yaw_deg_gltf": 90.0,
+        "mat4_col_major": [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -55.7917,
+          6.99,
+          -10.4,
+          1.0
+        ]
+      }
+    ]
+  },
+  "recommended_avatar_spawns": [
+    {
+      "name": "Omar",
+      "floor": 3,
+      "zone": "P3_Terraza_Avanzando_a_Escalera",
+      "blender_xyz": [
+        4.2,
+        2.1,
+        6.989999999999999
+      ],
+      "yaw_deg_bl": -90.0,
+      "glb": "avatares_finales/Omar/Omar.glb",
+      "gltf_yup_xyz": [
+        4.2,
+        6.99,
+        -2.1
+      ]
+    },
+    {
+      "name": "Abdias",
+      "floor": 3,
+      "zone": "P3_Entrada_Escalera_LadoB",
+      "blender_xyz": [
+        10.35,
+        1.35,
+        6.989999999999999
+      ],
+      "yaw_deg_bl": 90.0,
+      "glb": "avatares_finales/Abdias/Abdias.glb",
+      "gltf_yup_xyz": [
+        10.35,
+        6.99,
+        -1.35
+      ]
+    },
+    {
+      "name": "Daniel",
+      "floor": 2,
+      "zone": "P2_Frente_Roperos_Metalicos",
+      "blender_xyz": [
+        10.35,
+        2.2,
+        3.64
+      ],
+      "yaw_deg_bl": 90.0,
+      "glb": "avatares_finales/Daniel/Daniel.glb",
+      "gltf_yup_xyz": [
+        10.35,
+        3.64,
+        -2.2
+      ]
+    },
+    {
+      "name": "Eduardo",
+      "floor": 2,
+      "zone": "P2_Union_Ala_Oeste_y_Este",
+      "blender_xyz": [
+        -25.5,
+        2.1,
+        3.64
+      ],
+      "yaw_deg_bl": -90.0,
+      "glb": "avatares_finales/Eduardo/Eduardo.glb",
+      "gltf_yup_xyz": [
+        -25.5,
+        3.64,
+        -2.1
+      ]
+    },
+    {
+      "name": "Jhordan",
+      "floor": 1,
+      "zone": "P1_Pasillo_Jardin_LadoB",
+      "blender_xyz": [
+        10.35,
+        2.2,
+        0.14
+      ],
+      "yaw_deg_bl": 90.0,
+      "glb": "avatares_finales/Jhordan/Jhordan.glb",
+      "gltf_yup_xyz": [
+        10.35,
+        0.14,
+        -2.2
+      ]
+    }
+  ]
+}

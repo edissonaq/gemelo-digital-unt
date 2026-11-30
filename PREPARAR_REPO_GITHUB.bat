@@ -18,6 +18,6 @@ echo Para subir a tu repositorio nuevo en GitHub ejecuta:
 echo   git add .
 echo   git commit -m "Gemelo Digital Inteligente UNT - C++17 OpenGL 3.3 Core + Activos 3D"
 echo   git branch -M main
-echo   git remote add origin https://github.com/TU_USUARIO/gemelo-digital-unt.git
+echo   git remote add origin https://github.com/edissonaq/gemelo-digital-unt.git
 echo   git push -u origin main
 pause
