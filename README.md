@@ -2,6 +2,10 @@
 
 > **Aviso de alcance académico:** Esta aplicación constituye un modelo académico experimental desarrollado para la asignatura de **Computación Gráfica — Escuela Profesional de Informática (Ciclo IV, Sección B)** de la **Universidad Nacional de Trujillo (UNT)** (Docente: **Ing. Peralta Luján José Luis**) y **no constituye una certificación oficial de seguridad ni sustituye inspecciones INDECI**.
 
+
+**Repositorio Oficial (Entregable 2):** https://github.com/edissonaq/gemelo-digital-unt  
+**Descarga de Activos 3D (`.glb`) y Ejecutable Portable (`v1.0.0`):** https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0
+
 ## Integrantes del Equipo
 - **Anticona Quispe Edinson Daniel** (`Daniel`)
 - **Cipiran Mercedes Omar Eduardo** (`Omar`)
