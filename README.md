@@ -58,12 +58,12 @@ cmake --build build -j
 El objetivo `deploy_standalone_runtime` empaqueta automáticamente todas las `.dll` y `espeak-ng-data` junto a `build/gemelo_unt.exe`.
 
 ### Modelo de voz y activos 3D (no se versionan en Git por su tamaño)
+Descarga `Activos_3D_Gemelo_Digital_UNT.zip` del [release v1.0.0](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0) y descomprímelo en la raíz del repositorio (junto a `motor_cpp_opengl/`). Trae los `.glb` del campus, los avatares y el pupitre, y el modelo local de Whisper `motor_cpp_opengl/models/ggml-base.bin` (148 MB). Sin ese modelo falla el caso 8 de las pruebas (STT acústico). Si solo necesitas el modelo, desde `motor_cpp_opengl/`:
 ```powershell
-# Modelo local de Whisper (148 MB) en motor_cpp_opengl/models/
 New-Item -ItemType Directory -Force models | Out-Null
 curl.exe -L -o models/ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
 ```
-Luego descarga `Activos_3D_Gemelo_Digital_UNT.zip` del [release v1.0.0](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0) y descomprímelo en la raíz del repositorio (junto a `motor_cpp_opengl/`), para que queden `escenarios_finales/`, `avatares_finales/` y `props_finales/`. Sin el modelo de Whisper falla el caso 8 de las pruebas (STT acústico). El ejecutable portable del release ya trae el modelo y los activos.
+El ejecutable portable del release ya trae el modelo y los activos.
 
 ---
 
