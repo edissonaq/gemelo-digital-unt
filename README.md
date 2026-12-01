@@ -10,7 +10,7 @@
 - **Anticona Quispe Edinson Daniel** (`Daniel`)
 - **Cipiran Mercedes Omar Eduardo** (`Omar`)
 - **García Jara Jhordan David** (`Jhordan`)
-- **Horna Fabian Abdias Isai** (`Abdías`)
+- **Horna Fabian Abdias Isai** (`Abdías`) — [@Salvojo](https://github.com/Salvojo)
 - **Llanos Avila Eduardo** (`Eduardo`)
 
 ---
