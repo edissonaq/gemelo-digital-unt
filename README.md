@@ -36,7 +36,7 @@
 
   **Universidad Nacional de Trujillo — Perú**
 
-  [Descripción](#-sobre-el-proyecto) · [Equipo](#-equipo-de-desarrollo) · [Tecnologías](#-tecnologías) · [Arquitectura](#-arquitectura) · [Instalación](#-instalación-y-ejecución) · [Pruebas](#-pruebas-y-experimentos)
+  [Descripción](#-sobre-el-proyecto) · [Equipo](#-equipo-de-desarrollo) · [Tecnologías](#-tecnologías) · [Arquitectura](#-arquitectura) · [Archivos](#-organización-del-proyecto) · [Instalación](#-instalación-y-ejecución) · [Pruebas](#-pruebas-y-experimentos)
 </div>
 
 <p align="center"><img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" /></p>
@@ -207,103 +207,342 @@ Ubicación: [`motor_cpp_opengl/shaders/`](motor_cpp_opengl/shaders/).
 
 ## 📁 Organización del proyecto
 
+### 1. Estructura visible en GitHub
+
 ```text
 gemelo-digital-unt/
-├── motor_cpp_opengl/
-│   ├── include/                       # Subsistemas C++
-│   ├── shaders/                       # Shaders GLSL
-│   ├── models/                        # Modelo Whisper (descargable)
-│   ├── CMakeLists.txt
-│   ├── .env.example
-│   └── EJECUTAR_GEMELO_UNT.bat
 ├── escenarios_finales/
 │   └── campus_conectado/
-│       └── campus_3_pisos.glb          # Activo descargable
+├── motor_cpp_opengl/
+├── .gitattributes
+├── .gitignore
+├── PREPARAR_REPO_GITHUB.bat
+└── README.md
+```
+
+| Carpeta o archivo | ¿Para qué sirve? |
+| :--- | :--- |
+| [`escenarios_finales/campus_conectado/`](escenarios_finales/campus_conectado/) | Configuración y ubicación de los recursos del escenario del campus. |
+| [`motor_cpp_opengl/`](motor_cpp_opengl/) | Código del motor gráfico, simulación, navegación, voz e interfaz. |
+| [`.gitattributes`](.gitattributes) | Configura Git LFS para archivos `.glb` y `.blend`. |
+| [`.gitignore`](.gitignore) | Excluye credenciales, compilaciones, pesos de modelos y grabaciones temporales. |
+| [`PREPARAR_REPO_GITHUB.bat`](PREPARAR_REPO_GITHUB.bat) | Prepara Git, revisa el estado y comprueba la exclusión de `.env`. No ejecuta el simulador. |
+| [`README.md`](README.md) | Documentación del proyecto. |
+
+### 2. Dentro del motor: ¿dónde está cada cosa?
+
+El motor utiliza cabeceras `.hpp` para organizar sus interfaces y archivos `.cpp` para implementar sus funcionalidades. El siguiente árbol recoge las rutas identificadas en [`CMakeLists.txt`](motor_cpp_opengl/CMakeLists.txt), el script de ejecución y la documentación del proyecto; no pretende enumerar todos los archivos versionados.
+
+<details open>
+<summary><b>📂 Explorar la estructura interna de motor_cpp_opengl/</b></summary>
+
+```text
+motor_cpp_opengl/
+├── include/                        # Cabeceras C++
+├── src/                            # Código fuente
+│   ├── main.cpp                    # Punto de entrada
+│   ├── core/
+│   │   ├── third_party_impl.cpp      # Integración de bibliotecas
+│   │   └── config_env.cpp           # Configuración de entorno
+│   ├── scene/
+│   │   ├── gltf_asset.cpp           # Carga de modelos glTF
+│   │   └── bvh.cpp                  # Estructura espacial
+│   ├── graphics/
+│   │   ├── shader.cpp               # Gestión de shaders
+│   │   ├── camera_system.cpp        # Cámaras
+│   │   └── renderer.cpp             # Renderizado
+│   ├── animation/
+│   │   └── animator.cpp             # Animación de avatares
+│   ├── nav/
+│   │   └── nav_graph.cpp            # Grafo y búsqueda de rutas
+│   ├── sim/
+│   │   └── simulation.cpp           # Simulación y agentes
+│   ├── multimodal/
+│   │   ├── audio_stt.cpp            # Audio y reconocimiento de voz
+│   │   ├── ai_validator.cpp         # IA y validación de comandos
+│   │   └── tts_visemes.cpp          # Síntesis vocal y visemas
+│   ├── metrics/
+│   │   └── metrics_logger.cpp       # Registro de métricas
+│   └── ui/
+│       └── debug_ui.cpp             # Interfaz y depuración
+├── shaders/
+│   ├── world_pbr.vert
+│   ├── world_pbr.frag
+│   ├── shadow_depth.vert
+│   ├── shadow_depth.frag
+│   ├── hazard_fx.vert
+│   ├── hazard_fx.frag
+│   ├── debug_lines.vert
+│   └── debug_lines.frag
+├── third_party/
+│   ├── imgui/                      # Interfaz Dear ImGui
+│   └── cgltf/                      # Lectura de glTF
+├── tests/
+│   └── test_engine.cpp             # Pruebas automatizadas
+├── cmake/
+│   └── deploy_runtime.cmake         # Empaquetado de dependencias
+├── .env.example                    # Plantilla de configuración
+├── CMakeLists.txt                  # Configuración de compilación
+└── EJECUTAR_GEMELO_UNT.bat          # Compila si es necesario e inicia
+```
+
+</details>
+
+### 3. Mapa rápido del código fuente
+
+¿Quieres modificar algo? Empieza por la carpeta correspondiente. Las rutas son enlaces relativos al repositorio.
+
+| Si quieres trabajar en... | Abre primero... |
+| :--- | :--- |
+| 🚀 Inicio del programa | [`src/main.cpp`](motor_cpp_opengl/src/main.cpp) |
+| ⚙️ Configuración y dependencias | [`src/core/`](motor_cpp_opengl/src/core/) y [`CMakeLists.txt`](motor_cpp_opengl/CMakeLists.txt) |
+| 🏢 Modelos 3D y colisiones | [`src/scene/`](motor_cpp_opengl/src/scene/) |
+| 🎨 Renderizado y cámaras | [`src/graphics/`](motor_cpp_opengl/src/graphics/) |
+| 💡 Programas de la GPU | [`shaders/`](motor_cpp_opengl/shaders/) |
+| 🚶 Animación de avatares | [`src/animation/`](motor_cpp_opengl/src/animation/) |
+| 🧭 A* y Dijkstra | [`src/nav/`](motor_cpp_opengl/src/nav/) |
+| 🚨 Evacuación y comportamiento de agentes | [`src/sim/`](motor_cpp_opengl/src/sim/) |
+| 🎙️ Audio, IA, voz y sincronización labial | [`src/multimodal/`](motor_cpp_opengl/src/multimodal/) |
+| 📊 Exportación de métricas | [`src/metrics/`](motor_cpp_opengl/src/metrics/) |
+| 🖥️ HUD e interfaz | [`src/ui/`](motor_cpp_opengl/src/ui/) |
+| 🧪 Pruebas | [`tests/test_engine.cpp`](motor_cpp_opengl/tests/test_engine.cpp) |
+| 📦 Bibliotecas incorporadas | [`third_party/`](motor_cpp_opengl/third_party/) |
+| 🔧 Empaquetado de DLL | [`cmake/deploy_runtime.cmake`](motor_cpp_opengl/cmake/deploy_runtime.cmake) |
+
+Las 13 cabeceras descritas en la sección de arquitectura y los módulos de `src/` no tienen necesariamente una relación uno a uno: un archivo de implementación puede reunir varias funcionalidades. Las rutas de `src/`, `tests/` y `cmake/` se identificaron en el sistema de compilación; las cabeceras y shaders se describen en la documentación del proyecto.
+
+### Del código a la aplicación
+
+```mermaid
+flowchart TD
+    SRC[main.cpp y módulos src] --> BUILD[CMake + Ninja]
+    LIB[Dependencias y cabeceras] --> BUILD
+    BUILD --> CORE[unt_twin_core]
+    CORE --> EXE[gemelo_unt.exe]
+    CORE --> TEST[gemelo_unt_tests.exe]
+    BAT[EJECUTAR_GEMELO_UNT.bat] -->|Si faltan archivos de ejecución| BUILD
+    BAT -->|Inicia| EXE
+    ASSETS[Modelos 3D y modelo de voz] --> EXE
+    SHADERS[Shaders GLSL] --> EXE
+```
+
+*Esquema conceptual de compilación y ejecución; CMake genera el sistema de construcción y Ninja compila y enlaza los objetivos.*
+
+### 4. Activos adicionales para ejecutar localmente
+
+Los modelos 3D se distribuyen en `Activos_3D_Gemelo_Digital_UNT.zip` desde el [release v1.0.0](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0). Extrae los activos en la raíz del proyecto. Si falta el modelo de voz, descárgalo según la sección de instalación. Las rutas requeridas documentadas son:
+
+```text
+gemelo-digital-unt/
+├── escenarios_finales/
+│   └── campus_conectado/
+│       └── campus_3_pisos.glb
 ├── props_finales/
 │   └── pupitre_universitario/
-│       └── pupitre_universitario.glb   # Activo descargable
-├── avatares_finales/                   # Activos descargables
-│   ├── Daniel/
+│       └── pupitre_universitario.glb
+├── avatares_finales/
+│   ├── Daniel/    # archivos .glb
 │   ├── Omar/
 │   ├── Jhordan/
 │   ├── Abdias/
 │   └── Eduardo/
-├── PREPARAR_REPO_GITHUB.bat
-├── .gitattributes
-├── .gitignore
-└── README.md
+└── motor_cpp_opengl/
+    └── models/
+        └── ggml-base.bin
 ```
 
-Vista orientativa del proyecto preparado para ejecutarse. Los modelos de gran tamaño y otros activos se obtienen desde el release; no todos los elementos del árbol están presentes en un clon inicial.
+> Este último árbol muestra solamente los recursos necesarios en tiempo de ejecución, no la estructura publicada en GitHub. No sustituye las carpetas del código fuente.
+
+### 5. Archivos generados y configuración local
+
+```text
+motor_cpp_opengl/
+├── .env                           # Configuración privada, no versionada
+├── models/
+│   └── ggml-base.bin               # Modelo local de Whisper
+└── build/                         # Se genera al compilar
+    ├── gemelo_unt.exe              # Aplicación principal
+    ├── gemelo_unt_tests.exe        # Ejecutable de pruebas
+    ├── glew32.dll                  # Dependencia de ejecución
+    └── espeak-ng-data/             # Datos para síntesis de voz
+```
+
+El archivo [`.gitignore`](.gitignore) excluye `.env`, `build/`, los modelos `.bin` y grabaciones temporales. No necesitas crear manualmente el ejecutable ni subir los archivos generados a GitHub.
+
+### 6. Consultar los archivos reales
+
+Desde la raíz de un clon del repositorio, ejecuta `git ls-tree -r --name-only HEAD` para listar los archivos versionados. En Windows, `tree /F /A` muestra también los archivos locales, incluso los recursos descargados y archivos generados.
 
 <p align="center"><img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" /></p>
 
 ## 🚀 Instalación y ejecución
 
-**¿Listo para entrar al campus?** Puedes descargar la versión portable o compilar el motor desde cero.
-
-### Opción 1 · Versión portable (recomendada para demostraciones)
-
-1. Entra a [GitHub Releases — v1.0.0](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0).
-2. Descarga `Gemelo_Digital_UNT_Portable_Windows_x64.zip`.
-3. Descomprime el paquete en Windows x64.
-4. Abre `INICIAR_GEMELO_UNT.bat`.
-
-No requiere instalar Blender ni un compilador. La distribución portable incorpora los recursos 3D y el modelo de voz.
+**¡Entra al campus virtual!** Elige cómo quieres usar el proyecto: ejecutarlo directamente o trabajar con su código fuente.
 
 <div align="center">
-  <a href="https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0"><img alt="Ir a la página de descargas" src="https://img.shields.io/badge/GitHub%20Releases-Descargar%20portable-087F8C?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+  <a href="https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Descargar%20release-v1.0.0-1F6FEB?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Descargar release v1.0.0" /></a>
+  <img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/OpenGL-3.3%20Core-5586A4?style=for-the-badge&amp;logo=opengl" alt="OpenGL 3.3 Core" />
 </div>
 
-### Opción 2 · Compilar el código fuente
+### 📦 ¿Qué archivo debo descargar?
 
-<details>
-<summary><b>1. Instalar las dependencias (terminal MSYS2 UCRT64)</b></summary>
+Todos los paquetes se encuentran en [Releases → v1.0.0 → Assets](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0).
 
-```bash
-pacman -S --needed mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja \
-  mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-glew mingw-w64-ucrt-x86_64-glm \
-  mingw-w64-ucrt-x86_64-assimp mingw-w64-ucrt-x86_64-openal mingw-w64-ucrt-x86_64-curl \
-  mingw-w64-ucrt-x86_64-espeak-ng mingw-w64-ucrt-x86_64-whisper.cpp
+| Paquete | ¿Para qué sirve? | ¿Cuándo descargarlo? |
+| :--- | :--- | :--- |
+| `Gemelo_Digital_UNT_Portable_Windows_x64.zip` | Aplicación precompilada | Si solo quieres usar el simulador. |
+| `Entregable_2_Codigo_Fuente_Compilable_UNT.zip` | Código C++ y archivos de compilación de la versión 1.0.0 | Si quieres estudiar, modificar o compilar el motor. |
+| `Activos_3D_Gemelo_Digital_UNT.zip` | Edificio, mobiliario y avatares | Si vas a ejecutar el motor a partir del código fuente y no tienes los modelos. |
+
+> [!TIP]
+> Para probar el proyecto, elige la versión portable. No es necesario descargar los tres ZIP ni clonar el repositorio para utilizarla. Los archivos automáticos `Source code (zip)` y `Source code (tar.gz)` de GitHub no son la edición portable.
+
+### 🎮 Opción A · Ejecutar la versión portable (sin instalar compiladores)
+
+**Requisitos:** Windows de 64 bits y tarjeta gráfica/controlador compatible con OpenGL 3.3 Core. Para interactuar mediante voz, conecta un micrófono.
+
+1. Abre la [página de descargas](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0).
+2. En **Assets**, descarga `Gemelo_Digital_UNT_Portable_Windows_x64.zip`.
+3. Extrae todo el ZIP en una carpeta local, por ejemplo `C:\GemeloUNT`. No ejecutes el programa desde dentro del archivo comprimido.
+4. En la carpeta extraída, localiza `INICIAR_GEMELO_UNT.bat` y haz doble clic.
+5. Explora el campus y utiliza las funciones del simulador.
+
+```text
+Descargar portable → Extraer ZIP → INICIAR_GEMELO_UNT.bat → Simulador
 ```
 
-</details>
+No necesitas instalar Blender, Visual Studio, MSYS2, CMake ni Ninja para esta modalidad. El release indica que el modo local con Whisper.cpp y eSpeak NG está preparado por defecto; no necesitas claves de API para ese modo. Para activar servicios externos, consulta [Inteligencia artificial y configuración](#-inteligencia-artificial-y-configuración).
 
-<details>
-<summary><b>2. Clonar el repositorio y obtener los recursos</b></summary>
+### 💻 Opción B · Compilar y ejecutar desde el código fuente
+
+Esta opción es para desarrolladores que quieren modificar el motor, compilarlo o ejecutar sus pruebas.
+
+#### 1. Obtener el código y los activos 3D
+
+Elige **una** de estas alternativas:
+
+- Descarga `Entregable_2_Codigo_Fuente_Compilable_UNT.zip` y extráelo para trabajar con la versión publicada 1.0.0.
+- O instala [Git para Windows](https://git-scm.com/download/win) y clona la rama principal desde PowerShell para trabajar con el código actual:
 
 ```powershell
 git clone https://github.com/edissonaq/gemelo-digital-unt.git
 cd gemelo-digital-unt
 ```
 
-Descarga `Activos_3D_Gemelo_Digital_UNT.zip` de la [versión 1.0.0](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0) y extrae su contenido en la raíz del repositorio, al mismo nivel que `motor_cpp_opengl/`.
+Si faltan los recursos gráficos, descarga `Activos_3D_Gemelo_Digital_UNT.zip` desde el release. Extrae y combina sus carpetas con la raíz del proyecto, sin crear un nivel de carpetas adicional. Comprueba que los archivos terminen en las rutas siguientes:
 
-Si únicamente falta el modelo de Whisper, ejecuta desde la carpeta `motor_cpp_opengl/`:
+```text
+<raíz del proyecto>/
+├── escenarios_finales/campus_conectado/campus_3_pisos.glb
+├── props_finales/pupitre_universitario/pupitre_universitario.glb
+├── avatares_finales/                 # Avatares de los cinco integrantes
+└── motor_cpp_opengl/
+    ├── CMakeLists.txt
+    ├── EJECUTAR_GEMELO_UNT.bat
+    └── models/ggml-base.bin         # Modelo de voz, si está disponible
+```
+
+Conserva también los archivos de configuración de los escenarios. No reemplaces toda la carpeta `escenarios_finales` al copiar los modelos. Si el ZIP tiene una carpeta contenedora, copia su contenido al nivel correcto.
+
+#### 2. Instalar el entorno de compilación
+
+Instala [MSYS2](https://www.msys2.org/) en `C:\msys64`, que es la ruta que emplean el `CMakeLists.txt` y el script de ejecución del proyecto.
+
+Abre **MSYS2 UCRT64** desde el menú Inicio de Windows (no MSYS ni MINGW64) y actualiza los paquetes:
+
+```bash
+pacman -Syu
+```
+
+Si MSYS2 solicita cerrar la terminal, vuelve a abrir UCRT64 y repite `pacman -Syu`.
+
+Instala las herramientas y bibliotecas necesarias para compilar:
+
+```bash
+pacman -S --needed \
+  mingw-w64-ucrt-x86_64-gcc \
+  mingw-w64-ucrt-x86_64-cmake \
+  mingw-w64-ucrt-x86_64-ninja \
+  mingw-w64-ucrt-x86_64-glfw \
+  mingw-w64-ucrt-x86_64-glew \
+  mingw-w64-ucrt-x86_64-glm \
+  mingw-w64-ucrt-x86_64-nlohmann-json \
+  mingw-w64-ucrt-x86_64-openal \
+  mingw-w64-ucrt-x86_64-espeak-ng
+```
+
+Para habilitar las funcionalidades adicionales de voz, servicios HTTP e importación de modelos, instala también:
+
+```bash
+pacman -S --needed \
+  mingw-w64-ucrt-x86_64-whisper.cpp \
+  mingw-w64-ucrt-x86_64-curl \
+  mingw-w64-ucrt-x86_64-assimp
+```
+
+Whisper, CURL y Assimp se detectan de forma condicional en CMake. Dear ImGui y cgltf forman parte del código distribuido en `third_party/`. CMake requiere la versión 3.20 o posterior.
+
+#### 3. Preparar el modelo de reconocimiento de voz
+
+Si el archivo `motor_cpp_opengl/models/ggml-base.bin` no está presente, descárgalo por separado. Desde **PowerShell**, ubicado en `motor_cpp_opengl/`, ejecuta:
 
 ```powershell
 New-Item -ItemType Directory -Force models | Out-Null
-curl.exe -L -o models/ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
+curl.exe -fL -o models/ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
 ```
 
-El modelo `ggml-base.bin` ocupa aproximadamente 148 MB y es necesario para la prueba acústica de STT (caso 8).
+El modelo es necesario para el reconocimiento de voz local; no es un requisito de CMake para compilar el motor. Su ruta predeterminada está definida en `.env.example` como `models/ggml-base.bin`.
 
-</details>
+#### 4. Ejecutar mediante el script del proyecto
 
-<details open>
-<summary><b>3. Compilar y ejecutar (PowerShell desde la raíz)</b></summary>
+Desde el Explorador de Windows, entra en `motor_cpp_opengl/` y haz doble clic en `EJECUTAR_GEMELO_UNT.bat`.
+
+También puedes ejecutarlo desde PowerShell, situado inicialmente en la raíz del proyecto:
 
 ```powershell
 cd motor_cpp_opengl
-$env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
 .\EJECUTAR_GEMELO_UNT.bat
 ```
 
-La tarea `deploy_standalone_runtime` reúne las bibliotecas DLL y los datos de eSpeak NG junto al ejecutable `build/gemelo_unt.exe`.
+El script cambia a la carpeta del motor, comprueba el ejecutable, `glew32.dll` y los datos de eSpeak NG. Si falta alguno, intenta compilar con CMake y Ninja. Después inicia `build/gemelo_unt.exe`.
+
+> [!IMPORTANT]
+> El script no instala MSYS2 ni descarga los modelos 3D automáticamente. Completa los pasos anteriores antes de ejecutarlo.
+
+<details>
+<summary><b>🛠️ Alternativa: compilar manualmente o después de modificar el código</b></summary>
+
+En PowerShell, dentro de `motor_cpp_opengl/`:
+
+```powershell
+$env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+Si ambos comandos terminan correctamente:
+
+```powershell
+.\EJECUTAR_GEMELO_UNT.bat
+```
+
+CMake genera el sistema de compilación, Ninja construye el motor y la tarea `deploy_standalone_runtime` copia las DLL y datos de eSpeak NG necesarios junto a los ejecutables. Cuando modifiques el código, vuelve a ejecutar `cmake --build build -j`: el `.bat` no comprueba si el código fuente cambió.
 
 </details>
+
+### 🔧 Si algo no funciona
+
+| Problema | Qué revisar |
+| :--- | :--- |
+| No encuentro `INICIAR_GEMELO_UNT.bat` | Comprueba que descargaste y extrajiste el ZIP portable, no el código fuente. |
+| No se reconoce `cmake` o `ninja` | Instala los paquetes en MSYS2 UCRT64 y comprueba la ruta `C:\msys64\ucrt64\bin`. |
+| CMake no encuentra una biblioteca | Comprueba las dependencias instaladas en UCRT64 y que no mezclaste otros entornos de compilación. |
+| No aparece el edificio o faltan avatares | Revisa las rutas de los `.glb` y que las carpetas extraídas estén en la raíz del proyecto. |
+| No funciona el reconocimiento de voz | Comprueba el micrófono, el modelo `models/ggml-base.bin` y que el motor fue compilado con Whisper. |
+| Error de OpenGL | Actualiza el controlador gráfico y verifica que admite OpenGL 3.3 Core. |
+
+**Referencias del proyecto:** [release oficial](https://github.com/edissonaq/gemelo-digital-unt/releases/tag/v1.0.0) · [script de ejecución](motor_cpp_opengl/EJECUTAR_GEMELO_UNT.bat) · [configuración de CMake](motor_cpp_opengl/CMakeLists.txt) · [plantilla de configuración](motor_cpp_opengl/.env.example).
 
 <p align="center"><img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" /></p>
 
@@ -386,7 +625,7 @@ Ejecuta desde `motor_cpp_opengl/` después de compilar y preparar los recursos:
 | Indicador | Valor reportado |
 | :--- | :--- |
 | Suites de pruebas | 13/13 |
-| Aserciones | README de `main`: 641/641; notas del release v1.0.0: 665/665 |
+| Aserciones | README original consultado: 641/641; notas del release v1.0.0: 665/665 |
 | Triángulos del campus | 51 134 |
 | Nodos del BVH | 23 159 |
 | Navegación | 3 escaleras en U, 20 puertas, 2 salidas exteriores |
@@ -452,3 +691,4 @@ Para consultar el historial de cambios, visita [Commits](https://github.com/edis
 
   <img width="100%" alt="Fin de la documentación" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,45:1F3A70,75:6545A5,100:00C9E8&amp;height=105&amp;section=footer" />
 </div>
+
