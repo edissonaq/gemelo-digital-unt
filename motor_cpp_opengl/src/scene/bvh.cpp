@@ -301,6 +301,78 @@ bool SceneBVH::isHorizontalBlocked(const glm::vec3& footPos,
     return false;
 }
 
+glm::vec2 SceneBVH::slideMoveXZ(const glm::vec3& footPos, const glm::vec2& desiredMoveXZ, float radius) const {
+    if (nodes_.empty()) return desiredMoveXZ;
+    constexpr float kWallMaxNy = 0.48f;              // mismo criterio de "muro" que isHorizontalBlocked
+    constexpr float kSkin      = 0.02f;              // holgura para no quedar tocando el muro
+    const float heights[2] = { 0.92f, 1.40f };       // sobre las contrahuellas de escalera
+    const glm::vec2 start(footPos.x, footPos.z);
+    glm::vec2 pos = start;
+
+    auto isWall = [&](const RayPickHit& h) { return std::fabs(h.world_normal.y) < kWallMaxNy; };
+
+    // 1. Despenetración: si el cuerpo quedó a menos del radio de un muro (esquinas, marcos, giros),
+    //    empujarlo hacia afuera por el rayo más penetrado. Antes quedaba "pegado" y no podía salir.
+    for (int pass = 0; pass < 2; ++pass) {
+        float bestPen = 0.0f;
+        glm::vec2 bestDir(0.0f);
+        for (float oy : heights) {
+            for (int k = 0; k < 8; ++k) {
+                const float ang = static_cast<float>(k) * 0.78539816f;
+                const glm::vec3 dir(std::cos(ang), 0.0f, std::sin(ang));
+                RayPickHit hit;
+                if (raycast(glm::vec3(pos.x, footPos.y + oy, pos.y), dir, radius, hit, true) && isWall(hit)) {
+                    const float pen = radius - hit.t_distance;
+                    if (pen > bestPen) { bestPen = pen; bestDir = glm::vec2(dir.x, dir.z); }
+                }
+            }
+        }
+        if (bestPen <= 1e-4f) break;
+        pos -= bestDir * (bestPen + kSkin * 0.5f);
+    }
+
+    // 2. Collide-and-slide: hasta 3 rebotes contra muros por cuadro (resuelve esquinas en L)
+    glm::vec2 remaining = desiredMoveXZ;
+    for (int iter = 0; iter < 3; ++iter) {
+        const float len = glm::length(remaining);
+        if (len < 1e-5f) break;
+        const glm::vec2 d = remaining / len;
+        const glm::vec2 perp(-d.y, d.x);
+        const float lats[3] = { 0.0f, -0.75f * radius, 0.75f * radius };
+
+        float bestAllowed = len;
+        glm::vec2 bestN(0.0f);
+        bool hitAny = false;
+        for (float oy : heights) {
+            for (float lat : lats) {
+                // Distancia del borde del cuerpo al plano frontal en ese carril lateral
+                const float fwdR = std::sqrt(std::max(0.0f, radius * radius - lat * lat));
+                const glm::vec2 o = pos + perp * lat;
+                RayPickHit hit;
+                if (raycast(glm::vec3(o.x, footPos.y + oy, o.y), glm::vec3(d.x, 0.0f, d.y),
+                            len + fwdR + kSkin, hit, true) && isWall(hit)) {
+                    const float allowed = hit.t_distance - fwdR - kSkin;
+                    if (allowed < bestAllowed) {
+                        bestAllowed = allowed;
+                        const glm::vec2 nh(hit.world_normal.x, hit.world_normal.z);
+                        bestN = (glm::length(nh) > 1e-4f) ? glm::normalize(nh) : -d;
+                        hitAny = true;
+                    }
+                }
+            }
+        }
+        if (!hitAny) { pos += remaining; break; }
+
+        const float adv = std::clamp(bestAllowed, 0.0f, len);
+        pos += d * adv;
+        // Lo que sobra se proyecta sobre el plano del muro (la normal mira hacia el cuerpo)
+        glm::vec2 rest = d * (len - adv);
+        rest -= bestN * glm::dot(rest, bestN);
+        remaining = rest;
+    }
+    return pos - start;
+}
+
 bool SceneBVH::segmentHitsWall(const glm::vec3& footA, const glm::vec3& footB, float radius) const {
     if (nodes_.empty()) return false;
     glm::vec3 delta = footB - footA;

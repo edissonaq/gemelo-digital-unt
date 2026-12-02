@@ -576,10 +576,20 @@ void RendererGL::buildDebugOverlays(CameraSystem& camera,
         const glm::vec4 nearCol(0.15f, 1.0f, 0.45f, 1.0f);
         const glm::vec4 farCol (1.0f, 0.35f, 0.25f, 1.0f);
         const glm::vec4 rayCol (1.0f, 0.90f, 0.25f, 1.0f);
+        // Congelado = se inspecciona desde otra cámara, casi siempre desde fuera del ambiente: se dibuja encima
+        // de la geometría (pasada sin prueba de profundidad, como los gizmos) para que los muros no lo oculten.
+        auto addFrustumLine = [&](const glm::vec3& a, const glm::vec3& b, const glm::vec4& col) {
+            if (flags.freeze_frustum_snapshot) {
+                gizmo_lines_.push_back({a, col});
+                gizmo_lines_.push_back({b, col});
+            } else {
+                appendDebugLine(a, b, col);
+            }
+        };
         for (int i = 0; i < 4; ++i) {
-            appendDebugLine(c[i], c[(i + 1) % 4], nearCol);
-            appendDebugLine(c[4 + i], c[4 + (i + 1) % 4], farCol);
-            appendDebugLine(c[i], c[4 + i], rayCol);
+            addFrustumLine(c[i], c[(i + 1) % 4], nearCol);
+            addFrustumLine(c[4 + i], c[4 + (i + 1) % 4], farCol);
+            addFrustumLine(c[i], c[4 + i], rayCol);
         }
     }
 
@@ -1032,8 +1042,17 @@ void RendererGL::renderFrame(const glm::ivec4& viewport,
                     } else {
                         world_shader_.setBool("u_UseMorphTargets", false);
                     }
+                    // La cavidad de la boca (material MouthInterior, casi negro) es solo el fondo de la boca: se dibuja
+                    // sin escribir profundidad para que nunca tape dientes ni lengua (en algunos avatares, p. ej. Omar,
+                    // la malla de la cavidad sobresale por delante de los dientes y se veía un "diente faltante").
+                    // Sigue oculta por los labios porque la cara se dibuja antes con prueba de profundidad.
+                    const bool mouthCavity = prim.material_index >= 0 &&
+                                             prim.material_index < static_cast<int>(avM.materials.size()) &&
+                                             avM.materials[static_cast<size_t>(prim.material_index)].name.find("MouthInterior") != std::string::npos;
+                    if (mouthCavity) glDepthMask(GL_FALSE);
                     glBindVertexArray(prim.vao);
                     glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(prim.indices.size()), GL_UNSIGNED_INT, nullptr);
+                    if (mouthCavity) glDepthMask(GL_TRUE);
                 }
             }
         } else {

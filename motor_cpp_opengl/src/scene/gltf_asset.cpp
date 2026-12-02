@@ -324,10 +324,15 @@ bool CampusWorldAssets::loadGLB(const std::string& path, ModelGLTF& outModel, bo
                         if (mt.attributes[ai].type == cgltf_attribute_type_position && mt.attributes[ai].data) {
                             const cgltf_accessor* dAcc = mt.attributes[ai].data;
                             const size_t cnt = std::min<size_t>(dAcc->count, vCount);
+                            // cgltf_accessor_read_float() devuelve 0 sin escribir nada si el accessor es
+                            // "sparse" (así exporta Blender los visemas de la cara: solo guarda los vértices
+                            // que se mueven). cgltf_accessor_unpack_floats() sí aplica los valores sparse.
+                            // Se reserva el accessor completo: la pasada sparse escribe por índice sin acotar.
+                            std::vector<float> unpacked(static_cast<size_t>(dAcc->count) * 3, 0.0f);
+                            cgltf_accessor_unpack_floats(dAcc, unpacked.data(), unpacked.size());
                             for (size_t v = 0; v < cnt; ++v) {
-                                float d[3] = {0.0f, 0.0f, 0.0f};
-                                cgltf_accessor_read_float(dAcc, v, d, 3);
-                                prim.morph_pos_deltas[t * vCount + v] = glm::vec3(d[0], d[1], d[2]);
+                                prim.morph_pos_deltas[t * vCount + v] =
+                                    glm::vec3(unpacked[v * 3 + 0], unpacked[v * 3 + 1], unpacked[v * 3 + 2]);
                             }
                         }
                     }

@@ -59,6 +59,7 @@ set(CORE_SOURCES
     src/multimodal/tts_visemes.cpp
     src/metrics/metrics_logger.cpp
     src/ui/debug_ui.cpp
+    src/demo/demo_recorder.cpp
     ${IMGUI_SOURCES}
 )
 

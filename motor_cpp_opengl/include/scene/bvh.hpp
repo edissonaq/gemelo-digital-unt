@@ -47,6 +47,11 @@ public:
                              float radius,
                              float stepDist) const;
 
+    // Collide-and-slide de un cuerpo cilíndrico (radio en XZ) para la cámara en primera persona:
+    // avanza hasta el muro, desliza lo que sobra a lo largo de él y empuja hacia afuera si quedó
+    // dentro de la holgura. Devuelve el desplazamiento XZ realmente aplicable.
+    glm::vec2 slideMoveXZ(const glm::vec3& footPos, const glm::vec2& desiredMoveXZ, float radius) const;
+
     // Verifica línea de vista caminable entre dos puntos (para autovalidar aristas del grafo de navegación)
     bool hasClearLineOfSight(const glm::vec3& footA, const glm::vec3& footB) const;
 

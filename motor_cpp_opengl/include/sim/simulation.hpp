@@ -102,6 +102,13 @@ private:
     void recomputeAgentRiskAndEnvironment(const RendererGL* optionalRenderer = nullptr);
     bool isPositionBlockedBySolidObstacles(const glm::vec3& candidatePos, float agentRadius, bool ignoreNavSafeWaypoints = false) const;
     void updateAgentBehaviorFSM(AgentRuntime& ag, float dt);
+    // Primer waypoint a seguir de una ruta nueva: el más lejano visible en el mismo nivel (evita volver atrás)
+    int  pickStartWaypoint(const AgentRuntime& ag, const PathResult& p) const;
+    bool clearStraightLine(const glm::vec3& from, const glm::vec3& to) const;
+    void replanAgentFromHere(AgentRuntime& ag);
+    void markEvacuated(AgentRuntime& ag);
+    void assignAssemblySlot(AgentRuntime& ag);
+    void resolveAgentOverlaps();
 };
 
 } // namespace unt

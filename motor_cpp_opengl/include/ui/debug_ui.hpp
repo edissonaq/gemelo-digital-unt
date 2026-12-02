@@ -11,7 +11,9 @@
 #include "scene/gltf_asset.hpp"
 #include "sim/simulation.hpp"
 
+#include <algorithm>
 #include <atomic>
+#include <cstring>
 #include <future>
 #include <string>
 
@@ -51,6 +53,12 @@ public:
         std::atomic<bool>* cancelFlag = nullptr);
 
     void requestSelectTab(int tabIndex) { requested_tab_index_ = tabIndex; }
+    // Texto visible en el cuadro "Orden en Español" (usado por el modo --grabar-demo al "escribir" comandos)
+    void setCommandInputText(const std::string& text) {
+        const size_t n = std::min(text.size(), sizeof(command_input_buf_) - 1);
+        std::memcpy(command_input_buf_, text.data(), n);
+        command_input_buf_[n] = '\0';
+    }
     void toggleDrawer() { drawer_open_ = !drawer_open_; }
     void setDrawerOpen(bool open) { drawer_open_ = open; }
     bool isDrawerOpen() const { return drawer_open_; }

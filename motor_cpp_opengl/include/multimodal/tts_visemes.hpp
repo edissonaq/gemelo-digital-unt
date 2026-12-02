@@ -70,6 +70,15 @@ public:
     bool& lipSyncEnabled() { return lipsync_enabled_; }
     bool  lipSyncEnabled() const { return lipsync_enabled_; }
     float& simulatedDesfaseOffsetMs() { return manual_offset_ms_; }
+    float& voiceGain() { return voice_gain_; } // ganancia del oyente OpenAL (1.0 = 100 %)
+
+    // Modo grabación de video (--grabar-demo): no reproduce por OpenAL y el reloj de visemas avanza con
+    // el dt de cada cuadro renderizado; el grabador toma el PCM de cada frase para la pista de audio.
+    void setOfflineRenderMode(bool on) { offline_render_ = on; }
+    // Caché en disco de frases ElevenLabs durante la grabación: volver a grabar no gasta créditos
+    void setRenderCacheDir(const std::string& dir) { render_cache_dir_ = dir; }
+    const std::vector<int16_t>& lastPcmSamples() const { return last_pcm_samples_; }
+    int sampleRateHz() const { return sample_rate_hz_; }
     float measuredAudioVisemeDesfaseMs() const { return measured_desfase_ms_; }
     float audioDeviceLatencyMs() const { return device_latency_ms_; }
 
@@ -125,6 +134,9 @@ private:
     float                       software_cursor_sec_= 0.0f;
     float                       total_duration_sec_ = 0.0f;
     float                       manual_offset_ms_   = 0.0f; // Para experimentar desfase en sustentación
+    float                       voice_gain_         = 1.5f; // 150 % por defecto (con limitador de salida activo)
+    bool                        offline_render_     = false;
+    std::string                 render_cache_dir_;
     float                       measured_desfase_ms_= 0.0f;
     float                       prev_al_cursor_sec_ = 0.0f;
     // L6: latencia real del dispositivo (AL_SOFT_source_latency) y registro cuadro a cuadro

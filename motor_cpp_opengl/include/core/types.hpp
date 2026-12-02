@@ -330,6 +330,16 @@ struct AgentRuntime {
     glm::vec3   goal_position        = glm::vec3(0.0f);
     bool        has_active_goal      = false;
 
+    // Control anti-bucle / anti-atasco de la navegación
+    double      last_follow_replan_sec = -100.0;            // último recálculo al acompañar a otro avatar
+    glm::vec3   stuck_anchor           = glm::vec3(0.0f);   // posición de referencia para detectar que no avanza
+    float       stuck_timer_sec        = 0.0f;
+
+    // Zona de reunión tras evacuar: cada agente ocupa su propio lugar fuera de la salida (no se amontonan)
+    bool        assembly_assigned      = false;
+    bool        going_to_assembly      = false;
+    glm::vec3   assembly_pos           = glm::vec3(0.0f);
+
     // Métricas individuales reales
     float       distance_traveled_m  = 0.0f;
     float       evacuation_time_sec  = 0.0f;

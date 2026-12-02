@@ -1125,6 +1125,12 @@ void TechnicalDebugUI::renderDashboard(
 
             // #16: Desfase medido en vivo (ms) + exportación CSV de alineación labial
             ImGui::Separator();
+            {
+                float volPct = tts.voiceGain() * 100.0f;
+                if (ImGui::SliderFloat("Volumen de Voz", &volPct, 0.0f, 300.0f, "%.0f %%")) {
+                    tts.voiceGain() = volPct / 100.0f;
+                }
+            }
             ImGui::Checkbox("Sincronización Labial Activa (>=6 Visemas)", &tts.lipSyncEnabled());
             ImGui::SliderFloat("Offset LipSync (ms)", &tts.simulatedDesfaseOffsetMs(), -250.0f, 250.0f, "%.1f ms");
             if (tts.lipSyncEnabled()) {

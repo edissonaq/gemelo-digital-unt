@@ -103,6 +103,21 @@ TEST_CASE("2. Carga real de campus_3_pisos.glb, 204 pupitres instanciados, 5 ava
         CHECK(av.meshes[0].morph_target_names.size() == 9); // 8 visemas + eyeBlink
         CHECK(av.meshes[0].primitives[0].has_morph_targets);
 
+        // Los visemas de la cara vienen como accessors "sparse": deben decodificarse con
+        // desplazamientos reales (antes se leían como 0 y los labios nunca se movían)
+        {
+            const MeshPrimitive& face = av.meshes[0].primitives[0];
+            const size_t vc = face.vertices.size();
+            REQUIRE(face.morph_pos_deltas.size() == static_cast<size_t>(kNumMorphTargets) * vc);
+            for (int vis = static_cast<int>(VisemeId::AA); vis <= static_cast<int>(VisemeId::PP); ++vis) {
+                float maxDelta = 0.0f;
+                for (size_t v = 0; v < vc; ++v) {
+                    maxDelta = std::max(maxDelta, glm::length(face.morph_pos_deltas[static_cast<size_t>(vis) * vc + v]));
+                }
+                CHECK(maxDelta > 0.002f); // >= 2 mm de movimiento labial por visema
+            }
+        }
+
         AvatarAnimator anim;
         anim.bindModel(&av);
         anim.requestClip(AnimClipId::Walk, 0.2f);
@@ -1302,4 +1317,178 @@ TEST_CASE("13. Colisiones Estrictas Anti-Traspaso de Paredes (0 Aristas ni Pasos
         CHECK(totalPassThroughs == 0);
         CHECK(snap.evacuated_count == snap.total_agents);
     }
+}
+
+TEST_CASE("14. Camara Libre: collide-and-slide contra muros (no se traba al caminar pegado a la pared)") {
+    // Muro sintético vertical en x = 1.0 (z de -10 a 10, alto 3 m)
+    ModelGLTF wallModel;
+    wallModel.meshes.resize(1);
+    MeshPrimitive quad;
+    const glm::vec3 corners[4] = { {1.0f, 0.0f, -10.0f}, {1.0f, 0.0f, 10.0f}, {1.0f, 3.0f, 10.0f}, {1.0f, 3.0f, -10.0f} };
+    for (const auto& c : corners) { Vertex3D v; v.position = c; quad.vertices.push_back(v); }
+    quad.indices = { 0, 1, 2, 0, 2, 3 };
+    wallModel.meshes[0].primitives.push_back(quad);
+    SceneNode node;
+    node.mesh_index = 0;
+    wallModel.nodes.push_back(node);
+    wallModel.total_triangles = 2;
+
+    SceneBVH bvh;
+    bvh.buildFromModel(wallModel);
+    const float r = 0.30f;
+
+    // 1. De frente contra el muro: se detiene a ~radio del muro, sin atravesarlo
+    glm::vec2 m1 = bvh.slideMoveXZ(glm::vec3(0.0f), glm::vec2(2.0f, 0.0f), r);
+    CHECK(m1.x <= 1.0f - r + 1e-3f);
+    CHECK(m1.x > 0.6f);
+    CHECK(std::fabs(m1.y) < 1e-3f);
+
+    // 2. En diagonal contra el muro: desliza a lo largo de él (antes se trababa en ambos ejes)
+    glm::vec2 m2 = bvh.slideMoveXZ(glm::vec3(0.0f), glm::vec2(2.0f, 2.0f), r);
+    CHECK(m2.x <= 1.0f - r + 1e-3f);
+    CHECK(m2.y > 1.5f);
+
+    // 3. Caminando en paralelo pegado a la pared (a 0.33 m): avanza completo
+    glm::vec2 m3 = bvh.slideMoveXZ(glm::vec3(0.67f, 0.0f, 0.0f), glm::vec2(0.0f, 1.0f), r);
+    CHECK(m3.y == doctest::Approx(1.0f).epsilon(0.01));
+    CHECK(std::fabs(m3.x) < 1e-3f);
+
+    // 4. Metido dentro de la holgura (a 0.15 m del muro): lo empuja hacia afuera
+    glm::vec2 m4 = bvh.slideMoveXZ(glm::vec3(0.85f, 0.0f, 0.0f), glm::vec2(0.0f), r);
+    CHECK(0.85f + m4.x <= 1.0f - r + 1e-3f);
+
+    // 5. Alejándose del muro estando pegado: sale sin resistencia
+    glm::vec2 m5 = bvh.slideMoveXZ(glm::vec3(0.69f, 0.0f, 0.0f), glm::vec2(-0.5f, 0.0f), r);
+    CHECK(m5.x < -0.45f);
+}
+
+// Diagnóstico de movimiento con la misma secuencia del video de demostración: detecta agentes que dan vueltas
+// en bucle, que se quedan trabados con un destino pendiente o que se meten unos dentro de otros.
+TEST_CASE("15. Movimiento de agentes: sin bucles, sin trabarse y sin solaparse (secuencia del video demo)") {
+    EngineEnvConfig cfg = ConfigLoader::load();
+    cfg.offline_mode = true;
+    CampusWorldAssets assets;
+    std::string err;
+    REQUIRE(assets.loadAll(cfg.workspace_root, false, &err));
+    SceneBVH bvh;
+    bvh.buildFromModel(assets.campus_model);
+    AIOrchestratorAndValidator ai;
+
+    struct MotionStats { int loops = 0; int stuck = 0; int overlapSamples = 0; float maxPenetration = 0.0f; };
+    auto runPhase = [&](SimulationWorld& s, float seconds, const std::string& label) {
+        MotionStats st;
+        const size_t n = s.agents().size();
+        std::vector<std::vector<glm::vec3>> hist(n);
+        std::vector<float> lastLoopT(n, -100.0f), lastStuckT(n, -100.0f), lastStateChangeT(n, -100.0f);
+        std::vector<int> prevState(n, -1);
+        const int steps = static_cast<int>(seconds * 60.0f);
+        for (int step = 0; step < steps; ++step) {
+            s.stepFixed(kFixedTimestepSec, glm::vec2(0.0f), false, nullptr);
+            if (step % 6 != 0) continue; // muestreo a 10 Hz
+            const float t = static_cast<float>(step) / 60.0f;
+            const auto& ags = s.agents();
+            for (size_t i = 0; i < n; ++i) {
+                const AgentRuntime& a = ags[i];
+                // Un cambio de tarea (p. ej. alcanzó al compañero y ahora evacúa) puede implicar media vuelta legítima
+                if (static_cast<int>(a.state) != prevState[i]) { prevState[i] = static_cast<int>(a.state); lastStateChangeT[i] = t; }
+                if (a.evacuated || a.manual_control || !a.has_active_goal) { hist[i].clear(); continue; }
+                hist[i].push_back(a.position);
+                if (hist[i].size() > 40) hist[i].erase(hist[i].begin());
+                if (hist[i].size() == 40) {
+                    float traveled = 0.0f;
+                    for (size_t k = 1; k < hist[i].size(); ++k) traveled += glm::length(hist[i][k] - hist[i][k - 1]);
+                    const float net = glm::length(hist[i].back() - hist[i].front());
+                    if (traveled > 3.0f && net < 1.0f && t - lastLoopT[i] > 4.0f && t - lastStateChangeT[i] > 4.0f) {
+                        ++st.loops; lastLoopT[i] = t;
+                        MESSAGE("  BUCLE ", label, " ", a.name, " t=", t, " recorrio=", traveled, "m neto=", net, "m");
+                    }
+                }
+                if (hist[i].size() >= 20) {
+                    const float net2 = glm::length(hist[i].back() - hist[i][hist[i].size() - 20]);
+                    if (net2 < 0.15f && t - lastStuckT[i] > 2.0f) {
+                        ++st.stuck; lastStuckT[i] = t;
+                        MESSAGE("  TRABADO ", label, " ", a.name, " t=", t, " pos=(", a.position.x, ",", a.position.y, ",", a.position.z, ")");
+                    }
+                }
+            }
+            for (size_t i = 0; i < n; ++i) {
+                for (size_t j = i + 1; j < n; ++j) { // incluye a los ya evacuados (antes se amontonaban en la salida)
+                    if (std::fabs(ags[i].position.y - ags[j].position.y) > 1.0f) continue;
+                    const float d = glm::length(glm::vec2(ags[i].position.x - ags[j].position.x, ags[i].position.z - ags[j].position.z));
+                    const float minD = (ags[i].radius + ags[j].radius) * 0.70f;
+                    if (d < minD) {
+                        ++st.overlapSamples;
+                        st.maxPenetration = std::max(st.maxPenetration, minD - d);
+                    }
+                }
+            }
+        }
+        float walked = 0.0f;
+        int evac = 0;
+        for (const auto& a : s.agents()) { walked += a.distance_traveled_m; if (a.evacuated) ++evac; }
+        MESSAGE(label, ": bucles=", st.loops, " trabados=", st.stuck, " muestras_solapadas=", st.overlapSamples,
+                " max_penetracion=", st.maxPenetration, "m | recorrido_acumulado=", walked, "m evacuados=", evac,
+                "/", s.agents().size());
+        return st;
+    };
+    auto order = [&](SimulationWorld& s, const std::string& txt, int av) {
+        ai.processUserTurn(txt, 0.98f, 4.2, "Texto_Docente", "Docente", "Limpio", av, cfg, s, nullptr);
+    };
+
+    MotionStats total;
+    auto acc = [&](const MotionStats& m) {
+        total.loops += m.loops; total.stuck += m.stuck; total.overlapSamples += m.overlapSamples;
+        total.maxPenetration = std::max(total.maxPenetration, m.maxPenetration);
+    };
+
+    // A) Los 5 comandos oficiales encadenados (como en el video)
+    SimulationWorld sim;
+    sim.initialize(assets, &bvh);
+    order(sim, "Dirígete al laboratorio, verifica si la salida está bloqueada y busca una ruta alternativa", 0);
+    acc(runPhase(sim, 15.0f, "Cmd1"));
+    order(sim, "Simula un incendio cerca de la escalera y dime cuántos agentes no pueden evacuar", 1);
+    acc(runPhase(sim, 20.0f, "Cmd2"));
+    order(sim, "Acompaña al avatar más alejado de la salida y explica por qué elegiste esa ruta", 2);
+    const glm::vec3 danielBefore = sim.agents()[2].position;
+    acc(runPhase(sim, 70.0f, "Cmd3")); // Omar espera en el piso 3: Daniel cruza el piso 1 y sube por la escalera central (~100 m)
+    {
+        const AgentRuntime& dan = sim.agents()[2];
+        const AgentRuntime& om  = sim.agents()[0];
+        MESSAGE("Cmd3 Omar: pos=(", om.position.x, ",", om.position.y, ",", om.position.z, ") estado=", static_cast<int>(om.state),
+                " meta=", om.has_active_goal, " evacuado=", om.evacuated, " | Daniel pos=(", dan.position.x, ",", dan.position.y, ",",
+                dan.position.z, ") dist=", glm::length(om.position - dan.position), " wp=", dan.current_waypoint_idx, "/",
+                dan.current_path.waypoints.size(), " meta=(", dan.goal_position.x, ",", dan.goal_position.y, ",", dan.goal_position.z, ")",
+                " atrapado=", dan.trapped_no_route);
+        MESSAGE("Cmd3 Daniel: se movio ", glm::length(dan.position - danielBefore), " m, estado=", static_cast<int>(dan.state),
+                " acompanando=", dan.companion_target_id, " evacuado=", dan.evacuated, " recorrido=", dan.distance_traveled_m, "m");
+        CHECK((glm::length(dan.position - danielBefore) > 3.0f || dan.evacuated)); // acompañar implica desplazarse de verdad
+        CHECK(dan.companion_target_id < 0); // alcanzó al compañero (luego evacúan juntos)
+    }
+    order(sim, "Apaga las luces principales, activa las de emergencia y compara la visibilidad", 3);
+    acc(runPhase(sim, 10.0f, "Cmd4"));
+    order(sim, "Detente, cancela la orden anterior y dime tu posición actual", 4);
+    acc(runPhase(sim, 10.0f, "Cmd5"));
+
+    // B) Evacuación masiva con 25 agentes y obstáculo móvil
+    SimulationWorld mass;
+    mass.initialize(assets, &bvh);
+    mass.params().extra_evacuees_count = 20;
+    mass.applyScenarioPreset(ScenarioPreset::MassEvacuationCongestion, 2026u);
+    acc(runPhase(mass, 40.0f, "Masiva25"));
+
+    // C) Prueba integradora: barrera movida por el docente + incendio en el acceso principal
+    SimulationWorld integ;
+    integ.initialize(assets, &bvh);
+    const int ob = integ.addDynamicObstacle("Barrera_Docente_P2", glm::vec3(-9.6f, kFloor2Y, -2.10f), 2, false, 1.15f);
+    integ.obstacles()[static_cast<size_t>(ob)].position.x += 2.4f;
+    integ.notifyObstaclesChanged();
+    order(integ, "Se ha producido un incendio en el acceso principal. Identifica a las personas en mayor riesgo, "
+                 "calcula rutas alternativas y explícame tu decisión", 2);
+    acc(runPhase(integ, 30.0f, "Integradora"));
+
+    MESSAGE("TOTAL: bucles=", total.loops, " trabados=", total.stuck, " muestras_solapadas=", total.overlapSamples,
+            " max_penetracion=", total.maxPenetration, "m");
+    CHECK(total.loops == 0);
+    CHECK(total.stuck <= 2);
+    CHECK(total.maxPenetration < 0.10f);
 }

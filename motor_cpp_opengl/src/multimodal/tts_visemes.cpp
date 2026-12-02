@@ -18,7 +18,9 @@
 #include <vector>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
+#include <sstream>
 
 namespace fs = std::filesystem;
 
@@ -249,6 +251,93 @@ void modulateTimelineWeightsByPcmRms(std::vector<VisemeKeyframe>& tl,
     }
     tl.push_back({totalDurSec, totalDurSec + 0.12f, VisemeId::Sil, 0.0f, "_"});
 }
+
+// Normalización de sonoridad de la voz: lleva el RMS de los tramos con voz a ~-15 dBFS
+// (solo sube, nunca baja; máximo x6) y aplica un limitador suave para que los picos no saturen.
+// ElevenLabs y espeak entregan niveles bajos que, sumados a la atenuación 3D, se oían muy débiles.
+void normalizeSpeechLoudness(std::vector<int16_t>& pcm, int sampleRateHz) {
+    if (pcm.empty() || sampleRateHz <= 0) return;
+    const size_t win = std::max<size_t>(1, static_cast<size_t>(sampleRateHz) / 50); // ventanas de 20 ms
+    double voicedSq = 0.0;
+    size_t voicedN  = 0;
+    for (size_t s0 = 0; s0 < pcm.size(); s0 += win) {
+        const size_t s1 = std::min(pcm.size(), s0 + win);
+        double sq = 0.0;
+        for (size_t k = s0; k < s1; ++k) {
+            const double v = static_cast<double>(pcm[k]) / 32768.0;
+            sq += v * v;
+        }
+        const double rms = std::sqrt(sq / static_cast<double>(s1 - s0));
+        if (rms > 0.0056) { // > -45 dBFS: tramo con voz (ignora silencios para no sobreamplificar)
+            voicedSq += sq;
+            voicedN  += s1 - s0;
+        }
+    }
+    if (voicedN == 0) return;
+    const double voicedRms = std::sqrt(voicedSq / static_cast<double>(voicedN));
+    const double targetRms = 0.178; // ≈ -15 dBFS
+    const float  gain      = static_cast<float>(std::clamp(targetRms / voicedRms, 1.0, 6.0));
+
+    constexpr float kKnee    = 0.70f; // a partir de aquí se comprime suavemente
+    constexpr float kCeiling = 0.97f; // pico máximo de salida
+    for (int16_t& smp : pcm) {
+        float y = (static_cast<float>(smp) / 32768.0f) * gain;
+        const float a = std::fabs(y);
+        if (a > kKnee) {
+            const float over = (a - kKnee) / (1.0f - kKnee);
+            y = std::copysign(kKnee + (1.0f - kKnee) * std::tanh(over), y);
+        }
+        smp = static_cast<int16_t>(std::lround(std::clamp(y * kCeiling, -1.0f, 1.0f) * 32767.0f));
+    }
+}
+
+// Caché de frases para el modo grabación: <base>.json (metadatos + visemas) y <base>.pcm (PCM int16)
+bool loadCachedSpeech(const fs::path& base, PreparedSpeechData& out) {
+    std::error_code ec;
+    fs::path jp = base; jp += ".json";
+    fs::path pp = base; pp += ".pcm";
+    if (!fs::exists(jp, ec) || !fs::exists(pp, ec)) return false;
+    try {
+        std::ifstream jf(jp);
+        nlohmann::json j = nlohmann::json::parse(jf);
+        std::ifstream pf(pp, std::ios::binary);
+        const auto bytes = static_cast<size_t>(fs::file_size(pp, ec));
+        if (ec || bytes < 4) return false;
+        out.pcm_samples.resize(bytes / sizeof(int16_t));
+        pf.read(reinterpret_cast<char*>(out.pcm_samples.data()), static_cast<std::streamsize>(out.pcm_samples.size() * sizeof(int16_t)));
+        out.sample_rate_hz = j.value("sample_rate", 22050);
+        out.backend_label  = j.value("backend", std::string("ElevenLabs"));
+        out.voice_used     = j.value("voice", std::string());
+        out.timeline.clear();
+        for (const auto& k : j["timeline"]) {
+            out.timeline.push_back({k[0].get<float>(), k[1].get<float>(), static_cast<VisemeId>(k[2].get<int>()),
+                                    k[3].get<float>(), k[4].get<std::string>()});
+        }
+        out.ok              = !out.pcm_samples.empty() && !out.timeline.empty();
+        out.used_remote_api = false; // no consume cuota ni presupuesto
+        return out.ok;
+    } catch (...) {
+        return false;
+    }
+}
+
+void saveCachedSpeech(const fs::path& base, const PreparedSpeechData& d) {
+    std::error_code ec;
+    fs::create_directories(base.parent_path(), ec);
+    nlohmann::json j;
+    j["sample_rate"] = d.sample_rate_hz;
+    j["backend"]     = d.backend_label;
+    j["voice"]       = d.voice_used;
+    j["timeline"]    = nlohmann::json::array();
+    for (const auto& k : d.timeline) {
+        j["timeline"].push_back({k.start_sec, k.end_sec, static_cast<int>(k.viseme), k.weight, k.phoneme_label});
+    }
+    fs::path jp = base; jp += ".json";
+    fs::path pp = base; pp += ".pcm";
+    std::ofstream(jp) << j.dump();
+    std::ofstream pf(pp, std::ios::binary);
+    pf.write(reinterpret_cast<const char*>(d.pcm_samples.data()), static_cast<std::streamsize>(d.pcm_samples.size() * sizeof(int16_t)));
+}
 } // namespace
 
 TTSAndVisemeEngine::~TTSAndVisemeEngine() {
@@ -388,7 +477,15 @@ bool TTSAndVisemeEngine::initialize(const EngineEnvConfig& cfg) {
     // 2. Inicializar reproducción espacial OpenAL (tolera entornos sin dispositivo de salida)
     ALCdevice* dev = alcOpenDevice(nullptr);
     if (dev) {
-        ALCcontext* ctx = alcCreateContext(dev, nullptr);
+        // Limitador de salida de OpenAL Soft: permite ganancia de voz > 100 % sin recortes ásperos
+        ALCint ctxAttrs[3] = {0, 0, 0};
+#ifdef ALC_OUTPUT_LIMITER_SOFT
+        if (alcIsExtensionPresent(dev, "ALC_SOFT_output_limiter")) {
+            ctxAttrs[0] = ALC_OUTPUT_LIMITER_SOFT;
+            ctxAttrs[1] = ALC_TRUE;
+        }
+#endif
+        ALCcontext* ctx = alcCreateContext(dev, ctxAttrs);
         if (ctx && alcMakeContextCurrent(ctx)) {
             al_device_  = dev;
             al_context_ = ctx;
@@ -396,8 +493,10 @@ bool TTSAndVisemeEngine::initialize(const EngineEnvConfig& cfg) {
             alGenBuffers(1, &al_buffer_);
             alSourcef(al_source_, AL_GAIN, 1.0f);
             alSourcef(al_source_, AL_REFERENCE_DISTANCE, 8.0f);
-            alSourcef(al_source_, AL_ROLLOFF_FACTOR, 0.55f);
+            // Atenuación 3D más suave (antes 0.55): con la cámara aérea a ~50 m la voz caía a ~26 %
+            alSourcef(al_source_, AL_ROLLOFF_FACTOR, 0.20f);
             alSourcef(al_source_, AL_MAX_DISTANCE, 95.0f);
+            alListenerf(AL_GAIN, voice_gain_);
             audio_hw_ready_ = true;
             // L6: OpenAL Soft informa la latencia real del dispositivo; con ella se sincroniza la boca
             // con lo que efectivamente SUENA en los parlantes y no con la posición interna del mezclador.
@@ -496,7 +595,8 @@ bool TTSAndVisemeEngine::trySynthesizeElevenLabsWithTimestamps(const std::string
     if (!caBundle.empty()) {
         curl_easy_setopt(curl, CURLOPT_CAINFO, caBundle.c_str());
     }
-    const long connTimeoutMs = static_cast<long>(std::min(850, cfgSnap.elevenlabs_timeout_ms));
+    // 850 ms no alcanzaba para DNS + TCP + TLS hacia api.elevenlabs.io desde Perú y caía siempre a espeak
+    const long connTimeoutMs = static_cast<long>(std::min(2500, cfgSnap.elevenlabs_timeout_ms));
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT_MS, connTimeoutMs);
     curl_easy_setopt(curl, CURLOPT_TIMEOUT_MS, static_cast<long>(cfgSnap.elevenlabs_timeout_ms));
     curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
@@ -642,7 +742,19 @@ PreparedSpeechData TTSAndVisemeEngine::synthesizeSpeechPayload(const std::string
     data.spoken_text    = text;
     data.head_world_pos = headPos;
 
+    // Solo en modo grabación de video: reutilizar frases ElevenLabs ya sintetizadas (mismo texto, voz y modelo)
+    fs::path cacheBase;
+    if (offline_render_ && !render_cache_dir_.empty() && cfgSnap.canUseRemoteTTS()) {
+        const int slot = std::clamp(data.avatar_idx, 0, 4);
+        const std::string key = cfgSnap.elevenlabs_voice_ids[slot] + "|" + cfgSnap.elevenlabs_model + "|" + text;
+        std::ostringstream nm;
+        nm << std::hex << std::hash<std::string>{}(key);
+        cacheBase = fs::u8path(render_cache_dir_) / nm.str();
+        if (loadCachedSpeech(cacheBase, data)) return data;
+    }
+
     if (trySynthesizeElevenLabsWithTimestamps(text, data.avatar_idx, cfgSnap, data)) {
+        if (!cacheBase.empty()) saveCachedSpeech(cacheBase, data);
         return data;
     }
     synthesizeLocalEspeakFallback(text, data.avatar_idx, data);
@@ -690,7 +802,9 @@ void TTSAndVisemeEngine::commitPreparedSpeechToOpenAL(PreparedSpeechData&& data,
     is_speaking_         = true;
     ++speech_commit_serial_;
 
-    if (audio_hw_ready_) {
+    normalizeSpeechLoudness(last_pcm_samples_, sample_rate_hz_);
+
+    if (audio_hw_ready_ && !offline_render_) {
         alBufferData(al_buffer_,
                      AL_FORMAT_MONO16,
                      last_pcm_samples_.data(),
@@ -825,6 +939,7 @@ bool TTSAndVisemeEngine::exportLastVisemeAlignmentCSV(const std::string& csvPath
 
 void TTSAndVisemeEngine::updateListener(const glm::vec3& listenerPos, const glm::vec3& listenerForward, const glm::vec3& listenerUp) {
     if (!audio_hw_ready_) return;
+    alListenerf(AL_GAIN, std::clamp(voice_gain_, 0.0f, 3.0f)); // control "Volumen de Voz" de la UI
     alListener3f(AL_POSITION, listenerPos.x, listenerPos.y, listenerPos.z);
     glm::vec3 fwd = (glm::length(listenerForward) > 1e-5f) ? glm::normalize(listenerForward) : glm::vec3(0.0f, 0.0f, -1.0f);
     glm::vec3 up  = (glm::length(listenerUp) > 1e-5f) ? glm::normalize(listenerUp) : glm::vec3(0.0f, 1.0f, 0.0f);
@@ -858,7 +973,7 @@ void TTSAndVisemeEngine::update(float dt, std::vector<AgentRuntime>& agents, Eng
     if (is_speaking_) {
         software_cursor_sec_ += dt;
         float hwCursorSec = software_cursor_sec_;
-        if (audio_hw_ready_ && al_source_) {
+        if (audio_hw_ready_ && al_source_ && !offline_render_) {
             ALint state = AL_STOPPED;
             alGetSourcei(al_source_, AL_SOURCE_STATE, &state);
             if (state == AL_PLAYING) {

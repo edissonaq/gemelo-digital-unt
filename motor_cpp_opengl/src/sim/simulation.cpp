@@ -291,18 +291,57 @@ void SimulationWorld::notifyObstaclesChanged() {
     recomputeAgentRiskAndEnvironment(nullptr);
 }
 
+// Línea recta caminable en el mismo nivel: sin muros (con holgura de hombros) ni escombros/props sólidos
+bool SimulationWorld::clearStraightLine(const glm::vec3& from, const glm::vec3& to) const {
+    if (std::fabs(to.y - from.y) > 0.65f) return false;
+    if (bvh_ && bvh_->segmentHitsWall(from, to, 0.26f)) return false;
+    for (float s = 0.25f; s < 1.0f; s += 0.25f) {
+        if (isPositionBlockedBySolidObstacles(glm::mix(from, to, s), 0.20f)) return false;
+    }
+    return true;
+}
+
+// Las rutas empiezan en el nodo del grafo más cercano, que a menudo queda DETRÁS del agente: seguirlo lo hacía
+// dar media vuelta en cada recálculo (bucles al acompañar a un avatar en movimiento). Se arranca en el waypoint
+// más lejano (hasta 5 adelante) al que puede caminar en línea recta sin cambiar de nivel.
+int SimulationWorld::pickStartWaypoint(const AgentRuntime& ag, const PathResult& p) const {
+    const int n = static_cast<int>(p.waypoints.size());
+    if (n < 2) return 0;
+    const int maxLook = std::min(n - 1, 5);
+    for (int k = maxLook; k >= 1; --k) {
+        bool sameLevel = true;
+        for (int j = 0; j <= k; ++j) {
+            if (std::fabs(p.waypoints[j].y - ag.position.y) > 0.65f) { sameLevel = false; break; }
+        }
+        if (sameLevel && clearStraightLine(ag.position, p.waypoints[k])) return k;
+    }
+    return 0;
+}
+
+void SimulationWorld::replanAgentFromHere(AgentRuntime& ag) {
+    if (ag.state == AgentState::Evacuar || ag.state == AgentState::Advertir) {
+        PathResult p = nav_.findBestEvacuationPath(ag.position, ag.current_path.algorithm);
+        ag.current_path = p;
+        ag.trapped_no_route = !(p.reachable && !p.waypoints.empty());
+        ag.has_active_goal  = !ag.trapped_no_route;
+        if (ag.has_active_goal) ag.goal_position = p.waypoints.back();
+    } else if (ag.has_active_goal) {
+        const glm::vec3 goal = ag.goal_position;
+        PathResult p = nav_.findPath(nav_.findNearestNode(ag.position, false), nav_.findNearestNode(goal, false),
+                                     ag.current_path.algorithm);
+        if (p.reachable && !p.waypoints.empty() && glm::length(p.waypoints.back() - goal) > 0.3f &&
+            (!bvh_ || !bvh_->segmentHitsWall(p.waypoints.back(), goal, 0.22f))) {
+            p.waypoints.push_back(goal);
+        }
+        ag.current_path = p;
+        ag.trapped_no_route = !p.reachable;
+    }
+    ag.current_waypoint_idx = pickStartWaypoint(ag, ag.current_path);
+}
+
 void SimulationWorld::recalculateActiveAgentPaths() {
     auto initialWaypointForAgent = [&](const AgentRuntime& ag, const PathResult& p) -> int {
-        if (p.waypoints.size() >= 2 && std::fabs(p.waypoints[0].y - ag.position.y) < 0.65f) {
-            glm::vec3 seg = p.waypoints[1] - p.waypoints[0];
-            glm::vec3 rel = ag.position - p.waypoints[0];
-            if (glm::dot(glm::vec2(seg.x, seg.z), glm::vec2(rel.x, rel.z)) > 0.05f) {
-                if (!bvh_ || !bvh_->segmentHitsWall(ag.position, p.waypoints[1], 0.22f)) {
-                    return 1; // Evitar retroceso 180° solo si la línea directa hacia waypoints[1] no corta ninguna pared
-                }
-            }
-        }
-        return 0;
+        return pickStartWaypoint(ag, p);
     };
 
     for (size_t i = 0; i < agents_.size(); ++i) {
@@ -359,9 +398,12 @@ void SimulationWorld::commandAgentToPosition(int agentIdx, const glm::vec3& targ
         if (!bvh_ || !bvh_->segmentHitsWall(ag.current_path.waypoints.back(), targetPos, 0.22f)) {
             ag.current_path.waypoints.push_back(targetPos);
         }
+        ag.current_waypoint_idx = pickStartWaypoint(ag, ag.current_path);
         ag.goal_position    = ag.current_path.waypoints.back();
         ag.has_active_goal  = true;
         ag.trapped_no_route = false;
+        ag.stuck_anchor     = ag.position;
+        ag.stuck_timer_sec  = 0.0f;
     } else {
         ag.has_active_goal  = false;
         ag.trapped_no_route = true;
@@ -375,11 +417,13 @@ void SimulationWorld::commandAgentEvacuate(int agentIdx, PathAlgorithm algo, con
     ag.companion_target_id = -1;
     ag.state               = AgentState::Evacuar;
     ag.current_path        = nav_.findBestEvacuationPath(ag.position, algo, avoidStair);
-    ag.current_waypoint_idx= 0;
+    ag.current_waypoint_idx= pickStartWaypoint(ag, ag.current_path);
     if (ag.current_path.reachable && !ag.current_path.waypoints.empty()) {
         ag.goal_position    = ag.current_path.waypoints.back();
         ag.has_active_goal  = true;
         ag.trapped_no_route = false;
+        ag.stuck_anchor     = ag.position;
+        ag.stuck_timer_sec  = 0.0f;
     } else {
         ag.has_active_goal  = false;
         ag.trapped_no_route = true;
@@ -414,8 +458,53 @@ void SimulationWorld::commandFollowAvatar(int followerIdx, int leaderIdx) {
     ag.manual_control      = false;
     ag.companion_target_id = leaderIdx;
     ag.state               = AgentState::Auxiliar;
+    // El acompañado espera la ayuda en su lugar: si seguía caminando a la misma velocidad, nunca se encontraban
+    AgentRuntime& leader = agents_[leaderIdx];
+    if (!leader.evacuated && !leader.manual_control) {
+        commandStopAndCancel(leaderIdx);
+    }
+    ag.last_follow_replan_sec = sim_time_sec_;
     commandAgentToPosition(followerIdx, agents_[leaderIdx].position, AgentState::Auxiliar);
     ag.companion_target_id = leaderIdx;
+}
+
+void SimulationWorld::markEvacuated(AgentRuntime& ag) {
+    ag.evacuated           = true;
+    ag.evacuation_time_sec = static_cast<float>(sim_time_sec_);
+    ag.state               = AgentState::Esperar;
+    ag.risk_score          = 0.0f;
+    ag.has_active_goal     = false;
+    assignAssemblySlot(ag);
+}
+
+// Cuadrícula de 5 columnas a partir de 1.6 m fuera de la salida, en la dirección en que se venía caminando.
+void SimulationWorld::assignAssemblySlot(AgentRuntime& ag) {
+    const auto& wps = ag.current_path.waypoints;
+    const glm::vec3 exitP = wps.empty() ? ag.position : wps.back();
+    glm::vec2 out(0.0f, 1.0f);
+    if (wps.size() >= 2) {
+        const glm::vec3 d = wps.back() - wps[wps.size() - 2];
+        if (glm::length(glm::vec2(d.x, d.z)) > 1e-3f) out = glm::normalize(glm::vec2(d.x, d.z));
+    }
+    const glm::vec2 lat(-out.y, out.x);
+    int k = 0;
+    for (const auto& o : agents_) {
+        if (&o != &ag && o.assembly_assigned && glm::length(o.assembly_pos - exitP) < 9.0f) ++k;
+    }
+    for (int attempt = 0; attempt < 15; ++attempt, ++k) {
+        const int row = k / 5, col = k % 5;
+        const glm::vec2 off = out * (1.6f + 1.0f * static_cast<float>(row)) + lat * (static_cast<float>(col - 2) * 0.95f);
+        const glm::vec3 slot = exitP + glm::vec3(off.x, 0.0f, off.y);
+        if (clearStraightLine(exitP, slot)) {
+            ag.assembly_pos      = slot;
+            ag.assembly_assigned = true;
+            ag.going_to_assembly = true;
+            return;
+        }
+    }
+    ag.assembly_pos      = exitP; // sin espacio libre alrededor: queda en la salida
+    ag.assembly_assigned = true;
+    ag.going_to_assembly = false;
 }
 
 int SimulationWorld::findAvatarByName(const std::string& query) const {
@@ -477,9 +566,25 @@ void SimulationWorld::updateAgentBehaviorFSM(AgentRuntime& ag, float /*dt*/) {
             if (!agents_[mateId].evacuated && !agents_[mateId].has_active_goal) {
                 commandAgentEvacuate(mateId, PathAlgorithm::AStar);
             }
-        } else if (glm::length(ag.goal_position - target.position) > 2.2f) {
-            int mateId = ag.companion_target_id;
-            commandAgentToPosition(ag.id, target.position, AgentState::Auxiliar);
+        } else if (glm::length(ag.goal_position - target.position) > 2.2f &&
+                   (sim_time_sec_ - ag.last_follow_replan_sec) > 0.8) {
+            // Antes se recalculaba en CADA paso (60 Hz) mientras el compañero caminaba, y cada ruta nueva
+            // arrancaba en un nodo detrás del agente: avanzaba y retrocedía en bucle. Ahora: máximo cada 0.8 s,
+            // y si el compañero está a la vista en el mismo nivel se camina directo hacia él.
+            ag.last_follow_replan_sec = sim_time_sec_;
+            const int mateId = ag.companion_target_id;
+            if (clearStraightLine(ag.position, target.position)) {
+                ag.current_path           = PathResult{};
+                ag.current_path.reachable = true;
+                ag.current_path.waypoints = {target.position};
+                ag.current_waypoint_idx   = 0;
+                ag.goal_position          = target.position;
+                ag.has_active_goal        = true;
+                ag.trapped_no_route       = false;
+                ag.state                  = AgentState::Auxiliar;
+            } else {
+                commandAgentToPosition(ag.id, target.position, AgentState::Auxiliar);
+            }
             ag.companion_target_id = mateId;
         }
     }
@@ -616,15 +721,7 @@ void SimulationWorld::stepFixed(float fixedDt,
             if (ag.state == AgentState::Evacuar || ag.state == AgentState::Advertir) {
                 PathResult p = nav_.findBestEvacuationPath(ag.position, ag.current_path.algorithm);
                 ag.current_path = p;
-                ag.current_waypoint_idx = 0;
-                if (p.waypoints.size() >= 2 && std::fabs(p.waypoints[0].y - ag.position.y) < 0.65f) {
-                    glm::vec3 seg = p.waypoints[1] - p.waypoints[0];
-                    glm::vec3 rel = ag.position - p.waypoints[0];
-                    if (glm::dot(glm::vec2(seg.x, seg.z), glm::vec2(rel.x, rel.z)) > 0.05f &&
-                        (!bvh_ || !bvh_->segmentHitsWall(ag.position, p.waypoints[1], 0.22f))) {
-                        ag.current_waypoint_idx = 1;
-                    }
-                }
+                ag.current_waypoint_idx = pickStartWaypoint(ag, p);
                 ag.trapped_no_route = !(p.reachable && !p.waypoints.empty());
                 ag.has_active_goal  = !ag.trapped_no_route;
                 if (ag.has_active_goal) ag.goal_position = p.waypoints.back();
@@ -643,6 +740,7 @@ void SimulationWorld::stepFixed(float fixedDt,
         float visFactor  = std::clamp(ag.local_visibility_m / 25.0f, 0.52f, 1.0f);
         float congFactor = 1.0f / (1.0f + 0.16f * ag.local_congestion);
         ag.effective_speed_mps = ag.desired_speed_mps * visFactor * congFactor;
+        if (ag.companion_target_id >= 0) ag.effective_speed_mps *= 1.3f; // va a auxiliar: trote ligero
 
         glm::vec3 desiredVel(0.0f);
         bool movingOnStairSlope = false;
@@ -669,10 +767,7 @@ void SimulationWorld::stepFixed(float fixedDt,
             if (ag.current_waypoint_idx >= static_cast<int>(ag.current_path.waypoints.size())) {
                 ag.has_active_goal = false;
                 if (ag.state == AgentState::Evacuar) {
-                    ag.evacuated           = true;
-                    ag.evacuation_time_sec = static_cast<float>(sim_time_sec_);
-                    ag.state               = AgentState::Esperar;
-                    ag.risk_score          = 0.0f;
+                    markEvacuated(ag);
                 } else {
                     ag.state = AgentState::Esperar;
                 }
@@ -696,11 +791,59 @@ void SimulationWorld::stepFixed(float fixedDt,
             }
         }
 
+        // Ya evacuado: caminar a su lugar en la zona de reunión (fuera de la salida) y quedarse ahí
+        if (ag.evacuated && ag.going_to_assembly && !ag.manual_control) {
+            glm::vec3 to = ag.assembly_pos - ag.position;
+            to.y = 0.0f;
+            const float d = glm::length(to);
+            if (d < 0.25f) {
+                ag.going_to_assembly = false;
+            } else {
+                desiredVel = (to / d) * (std::min(1.4f, ag.effective_speed_mps) * std::clamp(d / 1.0f, 0.3f, 1.0f));
+            }
+        }
+
+        // Anticipación: si alguien viene de frente o está parado en mi carril (a menos de 2.4 m), esquivarlo con
+        // tiempo por un costado (regla de mantener la derecha) en vez de chocar y quedarse empujando.
+        if (!ag.manual_control && !movingOnStairSlope) {
+            const glm::vec2 dv(desiredVel.x, desiredVel.z);
+            const float spd = glm::length(dv);
+            if (spd > 0.2f) {
+                const glm::vec2 f = dv / spd;
+                const glm::vec2 right(-f.y, f.x);
+                glm::vec2 steer(0.0f);
+                for (size_t j = 0; j < agents_.size(); ++j) {
+                    if (j == i) continue; // los ya evacuados también ocupan espacio y se esquivan
+                    if (std::fabs(agents_[j].position.y - ag.position.y) > 1.0f) continue;
+                    const glm::vec2 rel(agents_[j].position.x - ag.position.x, agents_[j].position.z - ag.position.z);
+                    const float ahead = glm::dot(rel, f);
+                    if (ahead < 0.15f || ahead > 2.4f) continue;
+                    const float side = glm::dot(rel, right);
+                    const float lane = ag.radius + agents_[j].radius + 0.15f;
+                    if (std::fabs(side) > lane) continue;
+                    // A quien camina delante en mi misma dirección no se le esquiva (se le sigue)
+                    const glm::vec2 vj(agents_[j].velocity.x, agents_[j].velocity.z);
+                    if (glm::dot(vj, f) > spd * 0.8f) continue;
+                    const float urgency = (1.0f - ahead / 2.4f) * (1.0f - std::fabs(side) / lane);
+                    const float dirSign = (side > 0.05f) ? -1.0f : 1.0f; // el otro a mi derecha -> voy por la izquierda
+                    steer += right * (dirSign * urgency);
+                }
+                const float sl = glm::length(steer);
+                if (sl > 1e-4f) {
+                    glm::vec2 nv = dv + steer / std::max(1.0f, sl) * (spd * 0.75f);
+                    const float nl = glm::length(nv);
+                    if (nl > 1e-4f) nv *= spd / nl; // misma rapidez, otra dirección
+                    desiredVel.x = nv.x;
+                    desiredVel.z = nv.y;
+                }
+            }
+        }
+
         // Fuerza repulsiva suave de evitación entre agentes (estilo Social Force / RVO ligero)
         // En escaleras o tramos angostos de puerta se atenúa lateralmente para mantener centrado el flujo sin empujar contra muros
         glm::vec2 sepForce(0.0f);
         for (size_t j = 0; j < agents_.size(); ++j) {
-            if (i == j || agents_[j].evacuated) continue;
+            if (i == j) continue;
             if (std::fabs(agents_[j].position.y - ag.position.y) > 1.25f) continue;
             glm::vec2 diff(ag.position.x - agents_[j].position.x, ag.position.z - agents_[j].position.z);
             float d = glm::length(diff);
@@ -739,8 +882,28 @@ void SimulationWorld::stepFixed(float fixedDt,
             const bool checkBvh = (bvh_ != nullptr);
             const float bvhRad  = ag.manual_control ? ag.radius : 0.24f;
 
-            // Movimiento deslizante por ejes (X luego Z) contra muros BVH, ambientes cerrados y escombros sólidos
             bool hitWallThisStep = false;
+            if (checkBvh && !movingOnStairSlope) {
+                // En planta: collide-and-slide contra muros (desliza a lo largo de la pared en vez de trabarse por eje
+                // cuando camina pegado a ella) y luego deslizamiento por ejes contra escombros/props sólidos.
+                const glm::vec2 applied = bvh_->slideMoveXZ(ag.position, stepXZ, bvhRad);
+                if (glm::length(applied - stepXZ) > 0.25f * stepLen + 1e-4f) {
+                    ag.wall_collisions++;
+                    hitWallThisStep = true;
+                }
+                const glm::vec3 cand = ag.position + glm::vec3(applied.x, 0.0f, applied.y);
+                if (!isPositionBlockedBySolidObstacles(cand, ag.radius)) {
+                    ag.position = cand;
+                } else {
+                    hitWallThisStep = true;
+                    ag.wall_collisions++; // choque contra escombro / prop sólido
+                    const glm::vec3 cx = ag.position + glm::vec3(applied.x, 0.0f, 0.0f);
+                    if (!isPositionBlockedBySolidObstacles(cx, ag.radius)) ag.position.x = cx.x;
+                    const glm::vec3 cz = ag.position + glm::vec3(0.0f, 0.0f, applied.y);
+                    if (!isPositionBlockedBySolidObstacles(cz, ag.radius)) ag.position.z = cz.z;
+                }
+            } else {
+            // En escaleras (o sin BVH): movimiento deslizante por ejes (X luego Z) contra muros y escombros sólidos
             if (std::fabs(stepXZ.x) > 1e-6f) {
                 float dyX = movingOnStairSlope ? (stairTargetSlopeRatio * std::fabs(stepXZ.x)) : 0.0f;
                 glm::vec3 candX = ag.position + glm::vec3(stepXZ.x, dyX, 0.0f);
@@ -769,6 +932,7 @@ void SimulationWorld::stepFixed(float fixedDt,
                     hitWallThisStep = true;
                 }
             }
+            } // fin movimiento en escaleras
 
             // Si un empujón lateral bloqueó el paso hacia un marco de puerta, corregir limpiamente siguiendo el eje directo al waypoint libre de muros
             if (hitWallThisStep && !ag.manual_control && ag.has_active_goal &&
@@ -833,6 +997,43 @@ void SimulationWorld::stepFixed(float fixedDt,
 
         ag.speed_mps  = glm::length(ag.velocity);
         ag.accel_mps2 = glm::length(ag.acceleration);
+
+        if (!ag.manual_control && ag.has_active_goal && !ag.evacuated &&
+            ag.current_waypoint_idx < static_cast<int>(ag.current_path.waypoints.size())) {
+            const int nWp = static_cast<int>(ag.current_path.waypoints.size());
+            // Suavizado de ruta: cada 0.5 s, si el siguiente waypoint ya se ve en línea recta, ir directo a él
+            if ((fixed_steps_ + i) % 30 == 0 && ag.current_waypoint_idx + 1 < nWp &&
+                std::fabs(ag.current_path.waypoints[ag.current_waypoint_idx].y - ag.position.y) < 0.65f &&
+                clearStraightLine(ag.position, ag.current_path.waypoints[ag.current_waypoint_idx + 1])) {
+                ag.current_waypoint_idx++;
+            }
+            // Seguro anti-atascos: con destino pendiente y sin avanzar 0.3 m en 1.5 s -> recalcular desde aquí.
+            // Si el destino final está a menos de 1.2 m (p. ej. ocupado por otro agente), darlo por alcanzado.
+            if (glm::length(ag.position - ag.stuck_anchor) > 0.30f) {
+                ag.stuck_anchor    = ag.position;
+                ag.stuck_timer_sec = 0.0f;
+            } else {
+                ag.stuck_timer_sec += fixedDt;
+                if (ag.stuck_timer_sec > 1.5f) {
+                    ag.stuck_timer_sec = 0.0f;
+                    ag.stuck_anchor    = ag.position;
+                    const glm::vec3 lastWp = ag.current_path.waypoints.back();
+                    if (glm::length(lastWp - ag.position) < 1.5f) {
+                        // Llegó (el punto exacto está ocupado por otro agente): en evacuación cuenta como evacuado
+                        ag.current_waypoint_idx = nWp;
+                        ag.has_active_goal = false;
+                        if (ag.state == AgentState::Evacuar) markEvacuated(ag);
+                        else ag.state = AgentState::Esperar;
+                    } else {
+                        replanAgentFromHere(ag);
+                    }
+                }
+            }
+        } else {
+            ag.stuck_anchor    = ag.position;
+            ag.stuck_timer_sec = 0.0f;
+        }
+
         ag.floor      = floorFromY(ag.position.y);
         int nearNode  = nav_.findNearestNode(ag.position, true);
         if (nearNode >= 0) ag.current_zone = nav_.nodes()[nearNode].name;
@@ -864,6 +1065,43 @@ void SimulationWorld::stepFixed(float fixedDt,
                                                 : std::clamp(horizSpeed / 2.2f, 0.65f, 1.45f);
             }
             animators_[i].update(fixedDt, animRate);
+        }
+    }
+
+    // 4. Restricción de no-solapamiento entre agentes (los cuerpos no se atraviesan)
+    resolveAgentOverlaps();
+}
+
+// La fuerza de separación es "blanda": con mucha gente empujando hacia el mismo waypoint los cuerpos llegaban a
+// meterse 40 cm uno dentro de otro. Se corrige la posición repartiendo el solapamiento entre ambos agentes,
+// sin empujar a ninguno a través de un muro ni dentro de un obstáculo sólido.
+void SimulationWorld::resolveAgentOverlaps() {
+    for (int iter = 0; iter < 2; ++iter) {
+        for (size_t i = 0; i < agents_.size(); ++i) {
+            for (size_t j = i + 1; j < agents_.size(); ++j) {
+                AgentRuntime& a = agents_[i];
+                AgentRuntime& b = agents_[j];
+                if (std::fabs(a.position.y - b.position.y) > 1.0f) continue;
+                const glm::vec2 diff(a.position.x - b.position.x, a.position.z - b.position.z);
+                const float d    = glm::length(diff);
+                const float minD = (a.radius + b.radius) * 0.85f; // se permite contacto de hombros
+                if (d >= minD) continue;
+                const glm::vec2 n = (d > 1e-4f) ? diff / d
+                                                : glm::vec2(std::cos(static_cast<float>(i) * 2.39996f), std::sin(static_cast<float>(i) * 2.39996f));
+                // El avatar que controla el usuario no es empujado por los autónomos
+                const float shareA = a.manual_control ? 0.0f : (b.manual_control ? 1.0f : 0.5f);
+                const float shareB = 1.0f - shareA;
+                auto tryPush = [&](AgentRuntime& ag, const glm::vec2& delta) {
+                    if (glm::length(delta) < 1e-5f) return;
+                    const glm::vec3 cand = ag.position + glm::vec3(delta.x, 0.0f, delta.y);
+                    if (isPositionBlockedBySolidObstacles(cand, ag.radius)) return;
+                    if (bvh_ && bvh_->segmentHitsWall(ag.position, cand, 0.0f)) return;
+                    ag.position = cand;
+                };
+                const float overlap = minD - d;
+                tryPush(a,  n * (overlap * shareA));
+                tryPush(b, -n * (overlap * shareB));
+            }
         }
     }
 }

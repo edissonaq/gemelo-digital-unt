@@ -1,6 +1,7 @@
 #include "animation/animator.hpp"
 #include "core/config_env.hpp"
 #include "core/types.hpp"
+#include "demo/demo_recorder.hpp"
 #include "graphics/camera_system.hpp"
 #include "graphics/renderer.hpp"
 #include "metrics/metrics_logger.hpp"
@@ -43,9 +44,24 @@ int main(int argc, char** argv) {
     std::string expOutDir;
     bool runBenchmark = false;   // --benchmark-render <dir>: FPS, 1% low y ms/frame reales con 5/20/30 agentes
     std::string benchOutDir;
+    bool recordDemo = false;     // --grabar-demo <video.mp4>: recorrido guionado renderizado cuadro a cuadro con audio
+    std::string demoOutPath;
+    std::string demoNarrationDir; // --narracion <carpeta>: clips 01.wav..32.wav narrados al inicio de cada escena
+    bool portraitMode = false;    // --retrato <avatar> <carpeta>: primer plano de la cara con cada visema (PNG)
+    int  portraitAvatar = 0;
+    std::string portraitDir;
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
-        if (arg == "--capture-showcase" && i + 1 < argc) {
+        if (arg == "--grabar-demo" && i + 1 < argc) {
+            recordDemo = true;
+            demoOutPath = argv[++i];
+        } else if (arg == "--narracion" && i + 1 < argc) {
+            demoNarrationDir = argv[++i];
+        } else if (arg == "--retrato" && i + 2 < argc) {
+            portraitMode   = true;
+            portraitAvatar = std::atoi(argv[++i]);
+            portraitDir    = argv[++i];
+        } else if (arg == "--capture-showcase" && i + 1 < argc) {
             captureShowcase = true;
             showcaseDir = argv[++i];
         } else if (arg == "--run-experiments" && i + 1 < argc) {
@@ -257,12 +273,24 @@ int main(int argc, char** argv) {
     glfwWindowHint(GLFW_SAMPLES, 4);
     if (captureShowcase) {
         glfwWindowHint(GLFW_VISIBLE, GLFW_TRUE);
+    } else if (recordDemo) {
+        // Ventana sin bordes del tamaño exacto del video (1080p si la pantalla lo permite)
+        glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
+        glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+        glfwWindowHint(GLFW_FLOATING, GLFW_TRUE);
     } else {
         glfwWindowHint(GLFW_MAXIMIZED, GLFW_TRUE);
     }
 
-    const int initW = 1440;
-    const int initH = 860;
+    int initW = 1440;
+    int initH = 860;
+    if (recordDemo) {
+        initW = 1920;
+        initH = 1080;
+        if (const GLFWvidmode* vm = glfwGetVideoMode(glfwGetPrimaryMonitor())) {
+            if (vm->width < initW || vm->height < initH) { initW = 1280; initH = 720; }
+        }
+    }
     GLFWwindow* window = glfwCreateWindow(
         initW, initH,
         "Gemelo Digital Inteligente UNT — Ciencias Económicas I (C++17 + OpenGL 3.3 Core + GLSL)",
@@ -292,6 +320,7 @@ int main(int argc, char** argv) {
         }
     };
 
+    if (recordDemo) glfwSetWindowPos(window, 0, 0);
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1);
     glfwSetScrollCallback(window, glfwScrollCallback);
@@ -561,6 +590,64 @@ int main(int argc, char** argv) {
     }
 
     // ========================================================================
+    // MODO RETRATO: primer plano de la boca de un avatar con cada visema al 100 % (revisar blend shapes)
+    // ========================================================================
+    if (portraitMode) {
+        std::error_code pEc;
+        fs::path pDir = fs::u8path(portraitDir);
+        fs::create_directories(pDir, pEc);
+        int fbw = initW, fbh = initH;
+        glfwGetFramebufferSize(window, &fbw, &fbh);
+        const glm::ivec4 vp(0, 0, fbw, fbh);
+        sim.applyScenarioPreset(ScenarioPreset::NormalExploration);
+        renderer.setLightingPreset(LightingPreset::DayNormal, sim.obstacles());
+        debugFlags = DebugVisFlags{};
+        debugFlags.show_nav_graph = debugFlags.show_active_paths = debugFlags.show_colliders_hazards = false;
+        for (int s = 0; s < 40; ++s) sim.stepFixed(kFixedTimestepSec, glm::vec2(0.0f), false, &renderer);
+        const int av = std::clamp(portraitAvatar, 0, static_cast<int>(sim.agents().size()) - 1);
+        AgentRuntime& ag = sim.agents()[static_cast<size_t>(av)];
+        camera.fovDeg() = 28.0f;
+        camera.focusInspectionOn(ag.position + glm::vec3(0.0f, 1.53f, 0.0f), 0.42f);
+        camera.yawRad()   = ag.yaw_rad;
+        camera.pitchRad() = -0.04f;
+        const char* names[8] = {"0_reposo", "1_AA", "2_E", "3_I", "4_O", "5_U", "6_FF", "7_PP"};
+        for (int v = 0; v < 8; ++v) {
+            for (int pass = 0; pass < 2; ++pass) {
+                ag.morph_weights.fill(0.0f);
+                if (v > 0) ag.morph_weights[static_cast<size_t>(v)] = 1.0f;
+                renderer.renderFrame(vp, camera, assets, campusBvh, sim.navGraph(), sim.agents(), sim.animators(),
+                                     sim.obstacles(), debugFlags, lastPick, selectedObstacleIdx, gizmoMode, 1.0f);
+                glFinish();
+                if (pass == 1) {
+                    RendererGL::saveFramebufferPNG(fbw, fbh, ConfigLoader::pathToUtf8((pDir / (std::string(names[v]) + ".png")).generic_string()));
+                }
+                glfwSwapBuffers(window);
+            }
+        }
+        std::cout << "[RETRATO] " << ag.name << " -> " << ConfigLoader::pathToUtf8(pDir.generic_string()) << "\n";
+        ui.shutdown(); tts.shutdown(); stt.shutdown(); renderer.shutdown();
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        return 0;
+    }
+
+    // ========================================================================
+    // MODO GRABACIÓN DE DEMO: recorrido guionado -> .mp4 (30 FPS + voz TTS sincronizada con los labios)
+    // ========================================================================
+    if (recordDemo) {
+        DemoRecorderContext demoCtx{window, envCfg, assets, campusBvh, renderer, sim, stt, ai, tts, logger, ui,
+                                    camera, debugFlags, vertexReport, lastPick, selectedObstacleIdx, gizmoMode};
+        const int demoRc = runDemoRecording(demoCtx, demoOutPath, demoNarrationDir);
+        ui.shutdown();
+        tts.shutdown();
+        stt.shutdown();
+        renderer.shutdown();
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        return demoRc;
+    }
+
+    // ========================================================================
     // MODO BENCHMARK: el mismo bucle de la aplicación (simulación + render + HUD) con 5, 20 y 30 agentes.
     // Mide el tiempo real entre cuadros: FPS promedio, 1 % low (promedio del 1 % de cuadros más lentos),
     // ms/frame promedio y p99, y el costo de CPU del paso de simulación.
@@ -652,6 +739,7 @@ int main(int argc, char** argv) {
     double prevMouseX = 0.0, prevMouseY = 0.0;
     glfwGetCursorPos(window, &prevMouseX, &prevMouseY);
     bool prevLeftBtn = false;
+    glm::vec3 freeCamVel(0.0f); // velocidad suavizada de la cámara Libre (m/s)
     HotkeyEdgeDetector hotkeyEdges;
     double metricSampleTimer = 0.0;
 
@@ -725,11 +813,14 @@ int main(int argc, char** argv) {
                 bool down = (glfwGetKey(window, GLFW_KEY_1 + k) == GLFW_PRESS);
                 if (hotkeyEdges.consumeRisingEdge(static_cast<size_t>(k), down)) {
                     camera.teleportPreset(k);
+                    freeCamVel = glm::vec3(0.0f);
                 }
             }
             if (hotkeyEdges.consumeRisingEdge(9, glfwGetKey(window, GLFW_KEY_0) == GLFW_PRESS)) {
                 camera.teleportPreset(9);
+                freeCamVel = glm::vec3(0.0f);
             }
+            if (camera.mode() != CameraMode::Free) freeCamVel = glm::vec3(0.0f);
 
             float fwd = 0.0f, str = 0.0f, up = 0.0f;
             if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)    fwd += 1.0f;
@@ -747,31 +838,51 @@ int main(int argc, char** argv) {
                 glm::vec2 r2 = glm::normalize(glm::vec2(cr.x, cr.z) + glm::vec2(1e-6f));
                 manualAvatarMoveXZ = f2 * fwd + r2 * str;
             } else if (camera.mode() == CameraMode::Free) {
+                const float camDt = std::min(dt, 0.05f); // un tirón de FPS no teletransporta la cámara
                 float camSpd = manualSprint ? 11.0f : (camera.walkGravityMode() ? 4.3f : 7.5f);
+                // Entrada normalizada: en diagonal ya no avanza un 41 % más rápido
+                glm::vec2 in(str, fwd);
+                if (glm::length(in) > 1.0f) in = glm::normalize(in);
+
+                glm::vec3 targetVel(0.0f);
                 if (camera.walkGravityMode()) {
                     float sY = std::sin(camera.yawRad()), cY = std::cos(camera.yawRad());
-                    glm::vec2 mv((-sY * fwd + cY * str) * camSpd * dt, (-cY * fwd - sY * str) * camSpd * dt);
+                    targetVel = glm::vec3((-sY * in.y + cY * in.x) * camSpd, 0.0f, (-cY * in.y - sY * in.x) * camSpd);
+                } else {
+                    targetVel = (camera.forwardVector() * in.y + camera.rightVector() * in.x) * camSpd +
+                                glm::vec3(0.0f, up * camSpd, 0.0f);
+                }
+                // Aceleración y frenado suaves (antes la velocidad saltaba de 0 a máxima en un cuadro)
+                const float response = (glm::length(targetVel) > 1e-3f) ? 10.0f : 14.0f;
+                freeCamVel = glm::mix(freeCamVel, targetVel, 1.0f - std::exp(-camDt * response));
+
+                if (camera.walkGravityMode()) {
                     glm::vec3 foot = camera.position() - glm::vec3(0.0f, 1.68f, 0.0f);
-                    if (std::fabs(mv.x) > 1e-6f && !campusBvh.isHorizontalBlocked(foot, glm::vec2(mv.x > 0 ? 1.0f : -1.0f, 0.0f), 0.35f, std::fabs(mv.x))) {
-                        camera.position().x += mv.x;
-                    }
-                    if (std::fabs(mv.y) > 1e-6f && !campusBvh.isHorizontalBlocked(foot, glm::vec2(0.0f, mv.y > 0 ? 1.0f : -1.0f), 0.35f, std::fabs(mv.y))) {
-                        camera.position().z += mv.y;
+                    // Collide-and-slide: desliza a lo largo de muros en vez de trabarse por eje
+                    glm::vec2 applied = campusBvh.slideMoveXZ(foot, glm::vec2(freeCamVel.x, freeCamVel.z) * camDt, 0.30f);
+                    camera.position().x += applied.x;
+                    camera.position().z += applied.y;
+                    // Si un muro frenó el avance, la velocidad acumulada se ajusta a lo que realmente se movió
+                    if (camDt > 1e-5f) {
+                        const glm::vec2 realVel = applied / camDt;
+                        if (glm::length(realVel) < glm::length(glm::vec2(freeCamVel.x, freeCamVel.z))) {
+                            freeCamVel.x = realVel.x;
+                            freeCamVel.z = realVel.y;
+                        }
                     }
                     float floorY = foot.y;
                     if (campusBvh.sampleWalkableHeight(camera.position(), foot.y, floorY)) {
-                        camera.position().y = glm::mix(camera.position().y, floorY + 1.68f, std::min(1.0f, dt * 14.0f));
+                        camera.position().y = glm::mix(camera.position().y, floorY + 1.68f, std::min(1.0f, camDt * 14.0f));
                     }
                 } else {
-                    camera.position() += camera.forwardVector() * (fwd * camSpd * dt);
-                    camera.position() += camera.rightVector()   * (str * camSpd * dt);
-                    camera.position().y += up * camSpd * dt;
+                    camera.position() += freeCamVel * camDt;
                 }
             } else if (camera.mode() == CameraMode::Cenital) {
                 float panSpd = manualSprint ? 28.0f : 14.0f;
                 camera.panCenital(str * panSpd * dt, -fwd * panSpd * dt, 0.0f);
             }
         } else {
+            freeCamVel = glm::vec3(0.0f); // escribiendo en la UI: la cámara se detiene
             hotkeyEdges.syncStateWithoutFiring(11, glfwGetKey(window, GLFW_KEY_TAB) == GLFW_PRESS);
             for (int k = 0; k < 9; ++k) {
                 hotkeyEdges.syncStateWithoutFiring(static_cast<size_t>(k), glfwGetKey(window, GLFW_KEY_1 + k) == GLFW_PRESS);
