@@ -22,6 +22,67 @@ namespace fs = std::filesystem;
 
 namespace unt {
 
+// Los visemas generados para algunos rostros escaneados abren un lado de la boca bastante más que el otro
+// (medido: Omar ×1.2-1.6, Abdías ×1.5-2.0, Eduardo ×0.7), lo que se ve como "boca chueca". Para cada visema se
+// mide la apertura de cada lado (percentil 90 del desplazamiento, a lo largo del eje lateral de la boca obtenido por
+// PCA) y el lado que se abre de más se reduce hasta igualar al otro, con transición suave en el centro.
+// No requiere emparejar vértices espejo (las caras escaneadas no son simétricas).
+static void equalizeVisemeSides(ModelGLTF& model) {
+    if (model.meshes.empty() || model.meshes[0].primitives.empty()) return;
+    MeshPrimitive& face = model.meshes[0].primitives[0];
+    const size_t vc = face.vertices.size();
+    if (!face.has_morph_targets || vc == 0 || face.morph_pos_deltas.size() < static_cast<size_t>(kNumMorphTargets) * vc) return;
+
+    // Zona de labios (viseme_AA > 3 mm), su centro y su eje lateral (PCA en el plano XZ)
+    glm::vec3 c(0.0f);
+    size_t n = 0;
+    for (size_t v = 0; v < vc; ++v) {
+        if (glm::length(face.morph_pos_deltas[vc + v]) > 0.003f) { c += face.vertices[v].position; ++n; }
+    }
+    if (n < 20) return;
+    c /= static_cast<float>(n);
+    float sxx = 0.0f, sxz = 0.0f, szz = 0.0f;
+    for (size_t v = 0; v < vc; ++v) {
+        if (glm::length(face.morph_pos_deltas[vc + v]) <= 0.003f) continue;
+        const glm::vec3 d = face.vertices[v].position - c;
+        sxx += d.x * d.x; sxz += d.x * d.z; szz += d.z * d.z;
+    }
+    const float ang = 0.5f * std::atan2(2.0f * sxz, sxx - szz);
+    const glm::vec3 lat(std::cos(ang), 0.0f, std::sin(ang));
+
+    auto p90 = [](std::vector<float>& vals) {
+        if (vals.empty()) return 0.0f;
+        const size_t k = static_cast<size_t>(0.9f * static_cast<float>(vals.size() - 1));
+        std::nth_element(vals.begin(), vals.begin() + static_cast<long>(k), vals.end());
+        return vals[k];
+    };
+    for (int t = 1; t <= 7; ++t) { // 8 visemas sil..PP; el parpadeo (8) no se toca
+        const size_t base = static_cast<size_t>(t) * vc;
+        std::vector<float> left, right;
+        for (size_t v = 0; v < vc; ++v) {
+            const float m = glm::length(face.morph_pos_deltas[base + v]);
+            if (m < 1e-4f) continue;
+            const float s = glm::dot(face.vertices[v].position - c, lat);
+            if (std::fabs(s) < 0.004f) continue;
+            (s < 0.0f ? left : right).push_back(m);
+        }
+        const float pl = p90(left), pr = p90(right);
+        if (pl < 1e-4f || pr < 1e-4f) continue;
+        const float r = pl / pr;
+        if (std::fabs(r - 1.0f) < 0.08f) continue; // ya está pareja
+        // El lado que se abre de más se reduce hasta igualar al otro (el que se abre de menos no se exagera)
+        const float gL = std::clamp(std::min(1.0f, 1.0f / r), 0.5f, 1.0f);
+        const float gR = std::clamp(std::min(1.0f, r), 0.5f, 1.0f);
+        for (size_t v = 0; v < vc; ++v) {
+            glm::vec3& d = face.morph_pos_deltas[base + v];
+            if (glm::length(d) < 1e-6f) continue;
+            const float s = glm::dot(face.vertices[v].position - c, lat);
+            const float w = glm::smoothstep(-0.008f, 0.008f, s); // 0 = lado izquierdo, 1 = derecho
+            d *= glm::mix(gL, gR, w);
+        }
+    }
+}
+
 static void evalNodeHierarchyRecursive(ModelGLTF& m, int idx, const glm::mat4& parentMat) {
     SceneNode& n = m.nodes[idx];
     glm::mat4 localM(1.0f);
@@ -529,6 +590,7 @@ bool CampusWorldAssets::loadAll(const std::string& workspaceRoot, bool loadTextu
         if (!loadGLB(ConfigLoader::pathToUtf8((ws / fs::u8path(spec.glb_rel_path)).generic_string()), avModel, loadTextures, errOut)) {
             return false;
         }
+        equalizeVisemeSides(avModel); // boca pareja en ambos lados al hablar
         avatar_spawns.push_back(spec);
         avatar_models.push_back(std::move(avModel));
     }
